@@ -112,8 +112,10 @@ void UNCLFocusSubsystem::AssignPendingDrones()
 			UpdateFocus(*Drone);
 		}
 	}
-	if (GetPendingCount() == 0)
+	// Once per completed count: with no drones at all (-NCLDrones=0) this function runs every frame.
+	if (GetPendingCount() == 0 && LoggedAssigned != Assigned.Num())
 	{
+		LoggedAssigned = Assigned.Num();
 		UE_LOG(LogNetCostLab, Display, TEXT("NCL focus: %d drones assigned, %d assign failures"), Assigned.Num(), GetAssignFailures());
 	}
 }

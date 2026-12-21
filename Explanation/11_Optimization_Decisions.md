@@ -1,5 +1,13 @@
 # 11 · Optimization Decisions: NetCostLab
 
-**Status:** not written yet. Filled in **Phases 5 (baselines, S5) and 8**. No gameplay code exists yet.
+**Status (2026-12-21):** short, because the rule of this file is "nothing is optimised without a capture", and the captures that would justify optimising the prioritiser (the S5 baselines and the Phase 8 matrix, `03`) were never run. No optimisation of the prioritiser has been made or is claimed. What follows are the performance-relevant decisions that *were* taken, each with the evidence it rests on.
 
-**Will contain:** Every optimisation considered for the prioritiser and the harness, the data that justified or rejected it, and the before/after numbers. Nothing is optimised without a capture.
+| Decision | Evidence | What it is not |
+|---|---|---|
+| **Clients are capped at 30 fps inside the game** (`GEngine->SetMaxFPS`, `05` D2) and a run is invalid when a client leaves 27.3–33 fps | Measured in S2 with the same workload and binaries: with clients running uncapped at about 2,100 fps, C1's median net flush was 6.27 ms; at 30 fps it was 3.88 ms (C4: 1.13 ms and 0.88 ms). A client's ack traffic scales with its frame rate (`09` S2) | Not an optimisation of the server: it removes a measurement artefact |
+| **Counters are plain fields, published once per frame** (`ConsumeBoostCount`, `ConsumeFocusBoostCount`), never a CSV stat per object or per connection | Design rule taken from UE5-UpdateBudget, which measured about 50 ns per custom stat; `Prioritize` runs once per connection per send, so a stat inside it would scale with N | Not measured in this project |
+| **The focus table is a dense array indexed by Iris's internal object index** (`FocusIdByIndex`), read once per prioritised object | One array read and one compare per object per view (`02` §6). Its cost was to be checked by SC6 at N = 32, which was **not measured**. At N = 8 the two C5 runs (0.85–0.90 ms) sit in the same range as the earlier C4 runs (0.86–0.88 ms), which is not a controlled comparison (`09`) | Not evidence that the prioritiser is free |
+| **`UpdateFocus` looks the target avatar up with an actor iterator** on every drone state change (about 128 changes per second, N avatars each) | Never profiled. It is O(N) per change and would be the first thing to replace (a slot → net handle array) if a capture showed it | A known weakness, kept because no capture asked for the change |
+| **Recorders reserve their arrays before the window** (`Truth.Reserve`, `Arrivals.Reserve(32768)`) and files are written only in `Dump` | No allocation and no file I/O of ours inside the measured frames of a 60 s window. A much longer window would outgrow the clients' 32,768 reserved arrivals and reallocate (amortised) | Not measured separately |
+
+**Not done:** every planned data-driven optimisation step of Phase 8 (the full matrix, the boost sweep 1 / 2 / 4, Networking Insights drill-downs). See `09`, "Re-check of 2026-12-21".

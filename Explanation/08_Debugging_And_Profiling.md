@@ -1,6 +1,6 @@
 # 08 · Debugging And Profiling: NetCostLab
 
-**Status:** current to **Phase 5, step S3**: the run's own telemetry (S2) and its correctness files (S3). Phases 7–8 add Networking Insights (`NetTrace.SetTraceVerbosity`), `stat net`, `Net.RepGraph.PrintGraph`, the Iris debugging commands, packet emulation and the arrival logs (S3). Every command here is for UE 5.8.4.
+**Status:** current to the code as built (v1.0): the run's own telemetry (S2), its correctness files (S3) and the C5/C6 counters (S5–S7, §1–§2). Networking Insights drill-downs, `stat net` and the Iris debugging commands were planned for Phases 7–8, which were not run; they are not described here because nothing in this project has used them. Every command here is for UE 5.8.4.
 
 ---
 
@@ -11,7 +11,7 @@ A run is started by `Tools\run_bench.py` (through the queue) and writes into `Be
 | File | Written by | What it holds |
 |---|---|---|
 | `<run>_server.csv` | The server's director, with `FCsvProfiler::BeginCapture`/`EndCapture` (`05` D2) | Exactly `-NCLCaptureFrames` rows (1,800 = 60 s at 30 Hz), one per server frame of the measured window. The last row is the metadata: `NCLRunTag`, `NCLConfig`, `NCLClients`, `NCLWorkloadHash`, plus the engine's own keys |
-| `<run>_server.json` | The director, after the 5 s settle | Window seconds and frames, long frames and saturated connection-frames. Per connection: player slot, bytes, bytes per second, saturated frames |
+| `<run>_server.json` | The director, after the 5 s settle | Window seconds and frames, long frames and saturated connection-frames. Per connection: player slot, bytes, bytes per second, saturated frames. In C5 also `c5_assigned`, `c5_pending` and `c5_assign_failures` (drones under the prioritiser, drones still waiting for an Iris handle, refused assignments) |
 | `<run>_clientNN.json` | Each client's director, on `Dump` | Its slot, the bytes it received, bytes per second, and its frames and fps over the window it saw |
 | `<run>_server_truth.csv` | The director, after the window | Every drone state change of the window: drone, `Seq`, target slot, shared-clock time of the frame that applied it |
 | `<run>_server_state.csv`, `<run>_clientNN_state.csv` | Server and each client, after the settle | One row per drone, prop and avatar: kind, index or slot, state CRC, position |
@@ -32,6 +32,8 @@ The committed summary is `Benchmarks\Raw\<batch>_manifest.json`. It holds the ex
 | `NetCostLab/OutBytes` | Bytes sent to all clients in this frame: the sum of the `OutTotalBytes` deltas | `05` D2 |
 | `NetCostLab/SatConnections` | Connections whose tick ended saturated this frame (the engine's `IsNetReady() == false` count) | `NetConnection.cpp:5110` |
 | `NetCostLab/Clients` | Connections sampled; constant within a run | `05` D2 |
+| `NetCostLab/LegacyFocusBoosts` | C6: how many drone priorities the focus rule raised in `ANCLDrone::GetNetPriority` this frame; 0 in every other configuration. The column is in the CSV file; `csv_stats.py` does not summarise it by default (pass `--columns`) | `05` F1 |
+| `NetCostLab/GameplayFocusBoosts` | C5: how many priorities the gameplay prioritiser raised this frame, summed over all connections; 0 in every other configuration. Also not in the default summary | `05` F2, F3 |
 | `FrameTime` | The engine's frame time | The engine |
 | `EVENTS` | `NetCostLab/BenchStart` (first captured frame), `NetCostLab/BenchEnd` (last captured frame), and engine events such as `GC` | `06` §19 |
 

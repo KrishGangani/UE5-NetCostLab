@@ -1,6 +1,6 @@
 # 04 · C++ Fundamentals: NetCostLab
 
-**Rule:** a language concept is explained here the first time this project's code uses it, with a small example first. Current to **Phase 5, step S3**. Each later step adds sections as it adds code (`03`).
+**Rule:** a language concept is explained here the first time this project's code uses it, with a small example first. Current to the code as built (v1.0). The last sections were added in step S3; the S5–S7 code added APIs (`06` #28, #29) but no section here.
 
 ---
 

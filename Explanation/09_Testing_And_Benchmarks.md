@@ -243,3 +243,62 @@ What this shows, and what it does not:
 | SC8 | C6 vs C2 reported next to C5 vs C4 | **not measured** | C6 is implemented (`05` F1) and builds; never run |
 
 H1–H4 (`01` §4) are not answered: the S5 baselines were not captured.
+
+---
+
+## Re-check of 2026-12-21: build, tests, code reading
+
+**Owner direction for this pass:** the project must work: it builds clean, its logic is correct, and its tests are correct and pass. Real bugs are fixed. No new features, no new systems, no benchmark campaign, and no optional cut item is built. Everything that stays open is listed below as *deliberately not done*, so nobody has to guess.
+
+### What was checked, and how
+
+One queue job (`20261221_130136_3ada42`, 121.1 s, exit 0; batch `2026-12-21_132047_polish`, manifest in `Benchmarks\Raw\`), run with the fixed source:
+
+```
+python -I -u Tools\check_job.py --label polish --build --tests NetCostLab --package --smoke
+```
+
+| # | Check | Result |
+|---|---|---|
+| R-a | Editor target builds (`NetCostLabEditor`, Development) | ✅ A full rebuild (no makefile existed): 23 actions, 36.9 s, **0 errors, 0 warnings**. MSVC 14.44.35229, Windows SDK 10.0.22621.0 |
+| R-b | Game target builds (`NetCostLab`, Development) | ✅ A full rebuild: 36 actions, 34.2 s, **0 errors, 0 warnings**; links `NetCostLab.exe` |
+| R-c | Automation tests `NetCostLab` (headless editor) | ✅ **8 of 8 passed**, 0 failed: `Bench.HistogramPercentiles`, `Prioritizer.FocusBoost`, `Workload.ChangeStreamsArePure`, `LoopAgeMatchesDelay`, `LoopMotionMatchesSpeed`, `PlanIsDeterministic`, `PlanStaysInArena`, `ScheduleKeepsPhase`. "TEST COMPLETE. EXIT CODE: 0". The editor's log is `Benchmarks\Raw\2026-12-21_132047_polish\tests_editor.log` (local, git-ignored); each test's result is in the manifest |
+| R-d | Package (Development) | ✅ 30.4 s; cook "Success - 0 error(s), 0 warning(s)"; BUILD SUCCESSFUL |
+| R-e | Packaged build runs headless (`smoke_game.bat packaged`) | ✅ Exit 0 in 2.8 s; mounts the project plugin `NetCostLabCore`; loads `Template_Default`. 0 warning lines; the only lines with the word "error" are the engine's four "Failed to load … (GetLastError=126)" notes about optional profiler DLLs |
+
+**The tests themselves were read as well as run.** Each of the 8 tests checks a pure function against values worked out by hand or against a second call with the same input (plan determinism and bounds, loop motion and age, per-event random streams, the schedule after a hitch, the histogram's percentiles, the focus rule on plain arrays). No test was found wrong, and none was changed. What they do not cover: anything that needs a running network (the director's phases, the client's measurements, the focus binding); those were covered only by the networked runs of 2026-11-21, which were **not repeated** in this pass.
+
+### Code reading (every `.h` and `.cpp` of the game module and the plugin, and every script in `Tools\`)
+
+| Finding | Kind | What was done |
+|---|---|---|
+| With `-NCLDrones=0` in C5, `UNCLFocusSubsystem::AssignPendingDrones` runs every frame (`Tick` calls it while `DronesSeen == 0`) and wrote "NCL focus: 0 drones assigned" to the log every frame | **Bug** (found by reading; no measured run was affected, every one had 256 drones) | **Fixed:** the line is written once per completed count (`LoggedAssigned`). `05` F3, `07` S7-2. **Not run-tested with `-NCLDrones=0`:** no networked run was made in this pass; the build and the 8 tests cover that the code compiles and that nothing else changed |
+| `02` §8 said the game fetches the prioritiser "each time it needs it" and that `Deinit` clears a `SelfHandle`; the code keeps it in a `UPROPERTY` for the world's lifetime and has no such member | Doc did not match code | `02` §8 corrected |
+| `02` §8 named a switch `-NCLLog=0` that turns client recording off in Scenario A; no such switch exists | Doc did not match code | `02` §8 corrected |
+| `02` §3 said public headers use the `UE_API` pattern; the plugin uses `NETCOSTLABCORE_API` | Doc did not match code | `02` §3 corrected |
+| `12` named a `run_bench.py --first-round` option; the script has none | Doc did not match code | `12` corrected |
+| `00`, `04`, `06`, `07`, `08`, `11` and the README's document table still carried status lines from Phase 4 or step S3 ("no gameplay code yet", "not written yet") | Stale status | Corrected; `11` now holds the decisions that have evidence, and says plainly that no optimisation is claimed |
+| The README's phase table had 9 cells under 10 phase headings | Broken table | Fixed (the Foundation cell was missing) |
+| `08` did not list the two focus-boost CSV columns or the `c5_*` report fields that the code writes | Doc gap | Added to `08` §1–§2 |
+| `Benchmarks\README.md`: the run log stopped at Phase 4, and its example named `.bin` files (the code writes `.csv`) | Doc gap | Run log completed for every batch this file cites; example corrected |
+
+**Weaknesses that stay, on purpose** (none of them stops the project from working; each would be a change of behaviour or a new feature):
+- **N = 32 does not hold its client frame rate with the current core split.** The only N = 32 runs ever made (the cancelled S4 attempt, batches `2026-11-21_093752_s4a32` and `2026-11-21_100000_s4a32b`, manifests now committed) show it. In the first, clients 17–32 were refused ("Server full": 16 joins in the server log), which the `MaxPlayers=64` setting fixed. In the second all 32 joined and both runs completed (1,800 frames, 32 client reports, 0 saturated connection-frames), but the clients, four per efficiency core, ran at **23.5 fps (C1) and 22.2–22.3 fps (C4)** instead of 30. `run_bench.py` rightly marks both runs invalid (its limit is 27.3 fps), so **their server numbers are not results and are not quoted**. The planned campaign at N = 32 needs another core split first (for example, part of the performance cores for the clients); that was not tried.
+- **C2, C3 and C6 have never been run through `run_bench.py`.** The Phase 2 probe showed that the editor-binary server accepts the push-model switch and the Replication Graph driver (P2-1b, P2-1c), with an empty map and two clients; C2's second cvar (`net.PushModelSkipUndirtiedReplication`) and the workload under C2 or C3 were never run. **C6's boost path has never executed**: `ncl.LegacyFocusPriority` was off in every run made, so `ANCLDrone::GetNetPriority` always fell through to the engine's rule. `run_bench.py` gives C3 two `-ini:Engine:` arguments; the engine applies every such token (`ConfigCacheIni.cpp:2343–2347`, read, not run). The script does not check which replication model the server reports.
+- **`UNCLFocusSubsystem::UpdateFocus` finds the target avatar with an actor iterator** on every drone state change (about 128 per second, N avatars each). Never profiled (`11`).
+- **`UNCLFocusSubsystem::Assigned` never forgets a destroyed drone.** The workload never destroys one; a game that does would need to remove the entry.
+- **The boost counters are plain integers without a lock** (`UNCLGameplayPrioritizer::BoostCount`, the C6 counter in `NCLDrone.cpp`). That is right only while prioritisation runs on the game thread. `ReplicationPrioritization.cpp` in 5.8.4 has no parallel loop and starts no task (searched 2026-12-21), so it holds for this engine version.
+- **One static event, `ANCLDrone::OnStateChanged`, serves every world**; each listener filters by world. Fine for one world per process, which is all a run uses.
+- **A client reserves room for 32,768 state arrivals**; a much longer window than 60 s would reallocate inside the window.
+
+### Deliberately not done in this pass
+
+| Item (where it was planned) | Why it is left |
+|---|---|
+| S4 calibration; the S5 baselines; Scenario B; the Phase 8 matrix; the boost sweep 1 / 2 / 4 (`03`) | A benchmark campaign of several hours of machine time; not needed for the project to build, be correct and pass its tests. SC3–SC8 and H1–H4 therefore stay **not measured**; the success-criteria table above is unchanged |
+| S7's first Scenario B look at C4 against C5 (`03`) | Part of the same campaign |
+| S8, the demonstration client `-NCLView` (`03`) | A new feature for a video; nothing else depends on it |
+| Phase 7 edge cases (a client joining or leaving mid-capture, zero drones, every drone attacking one player, all players in one corner, an Iris/legacy mismatch) and the 30-minute soak at N = 32 (`03`) | Each needs new switches or script features and networked runs. The zero-drones case was read through in the code instead, which is how the bug above was found |
+| Networking Insights drill-downs (`03`, Phase 8) | Part of the campaign |
+| Charts, the demo video, the portfolio page (`03`, Phase 10) | Not engineering work; no new data exists to chart |
+| A fix for the N = 32 client frame rate | It changes the measurement protocol (the core split) and must be proven by N = 32 runs, which belong to the campaign |

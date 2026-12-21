@@ -1,0 +1,1735 @@
+{
+  "batch": "2026-11-21_100000_s4a32b",
+  "scenario": "A",
+  "rate": 1000000,
+  "loss": 0,
+  "configs": [
+    "C1",
+    "C4"
+  ],
+  "clients": [
+    32
+  ],
+  "runs": 1,
+  "timing": {
+    "warmup_s": 20.0,
+    "capture_frames": 1800,
+    "settle_s": 5.0
+  },
+  "environment": {
+    "date": "2026-11-21T10:00:00",
+    "engine": "UE 5.8.4 (CL 58902052), launcher build",
+    "server_binary": "UnrealEditor-Cmd.exe -server (Development editor build), uncooked",
+    "client_binary": "packaged Development game, -nullrhi",
+    "toolchain_of_last_build": "MSVC 14.44.35229, Windows SDK 10.0.22621.0",
+    "cpu": "Intel(R) Core(TM) i7-14650HX",
+    "ram_gb": "31.6",
+    "os": "Microsoft Windows 11 Home Single Language build 26200",
+    "power_plan": "Power Scheme GUID: 6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo)",
+    "on_ac_power": "True",
+    "affinity": {
+      "server_mask": "0xFFFF",
+      "client_mask": "0xFF0000"
+    },
+    "logical_cpus": 24,
+    "map": "/Engine/Maps/Templates/Template_Default",
+    "client_fps_cap": 30
+  },
+  "records": [
+    {
+      "tag": "2026-11-21_100000_s4a32b_C1_A_N32_r1",
+      "config": "C1",
+      "clients": 32,
+      "loss": 0,
+      "rate": 1000000,
+      "server_command": [
+        "D:\\UNREAL PORTFOLIO\\P05_NetCostLab\\NetCostLab\\NetCostLab.uproject",
+        "/Engine/Maps/Templates/Template_Default",
+        "-server",
+        "-abslog=D:\\UNREAL PORTFOLIO\\P05_NetCostLab\\Benchmarks\\Raw\\2026-11-21_100000_s4a32b\\2026-11-21_100000_s4a32b_C1_A_N32_r1_server.log",
+        "-UseIrisReplication=0",
+        "-dpcvars=Net.IsPushModelEnabled=0",
+        "-ini:Engine:[/Script/OnlineSubsystemUtils.IpNetDriver]:MaxClientRate=1000000,[/Script/OnlineSubsystemUtils.IpNetDriver]:MaxInternetClientRate=1000000,[/Script/Engine.Player]:ConfiguredInternetSpeed=1000000",
+        "-NCLClients=32",
+        "-NCLWarmup=20.0",
+        "-NCLCaptureFrames=1800",
+        "-NCLSettle=5.0",
+        "-NCLSeed=1",
+        "-NCLRunTag=2026-11-21_100000_s4a32b_C1_A_N32_r1",
+        "-NCLConfig=C1",
+        "-NCLOutDir=D:\\UNREAL PORTFOLIO\\P05_NetCostLab\\Benchmarks\\Raw\\2026-11-21_100000_s4a32b",
+        "-NCLExit",
+        "-log",
+        "-unattended",
+        "-nosplash",
+        "-nosound",
+        "-traceautostart=0",
+        "-NoLiveCoding"
+      ],
+      "client_command_0": [
+        "127.0.0.1",
+        "-nullrhi",
+        "-abslog=D:\\UNREAL PORTFOLIO\\P05_NetCostLab\\Benchmarks\\Raw\\2026-11-21_100000_s4a32b\\2026-11-21_100000_s4a32b_C1_A_N32_r1_client00.log",
+        "-UseIrisReplication=0",
+        "-ini:Engine:[/Script/OnlineSubsystemUtils.IpNetDriver]:MaxClientRate=1000000,[/Script/OnlineSubsystemUtils.IpNetDriver]:MaxInternetClientRate=1000000,[/Script/Engine.Player]:ConfiguredInternetSpeed=1000000",
+        "-NCLRunTag=2026-11-21_100000_s4a32b_C1_A_N32_r1",
+        "-NCLOutDir=D:\\UNREAL PORTFOLIO\\P05_NetCostLab\\Benchmarks\\Raw\\2026-11-21_100000_s4a32b",
+        "-NCLClientIndex=0",
+        "-NCLClientFPS=30",
+        "-NCLExit",
+        "-log",
+        "-unattended",
+        "-nosplash",
+        "-nosound",
+        "-traceautostart=0",
+        "-NoLiveCoding"
+      ],
+      "server_exit": 0,
+      "client_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inherited_masks": [
+        "0xFFFF",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000"
+      ],
+      "wall_seconds": 111.1,
+      "csv": {
+        "file": "2026-11-21_100000_s4a32b_C1_A_N32_r1_server.csv",
+        "frames": 1800,
+        "finalised": true,
+        "metadata": {
+          "hasheaderrowatend": "1",
+          "eventtimestamps": "1",
+          "platform": "Windows",
+          "config": "Development",
+          "buildversion": "++UE5+Release-5.8-CL-58902052",
+          "engineversion": "5.8.4-58902052+++UE5+Release-5.8",
+          "enginereleaseversion": "5.8.4",
+          "os": "Windows 11 (25H2) [10.0.26200.9974]",
+          "cpu": "GenuineIntel|Intel(R) Core(TM) i7-14650HX",
+          "pgoenabled": "0",
+          "pgoprofilingenabled": "0",
+          "ltoenabled": "0",
+          "asan": "0",
+          "mergedmodules": "0",
+          "compacttset": "0",
+          "loginid": "cb4377c742481910ba0f5999e88874c8",
+          "llm": "0",
+          "zenstreaming": "0",
+          "systemresolution.resx": "1280",
+          "systemresolution.resy": "720",
+          "extradevelopmentmemorymb": "0",
+          "verbatimrhiname": "Null",
+          "rhiname": "Null",
+          "rhifeaturelevel": "SM6",
+          "shaderplatform": "PCD3D_SM6",
+          "gpu": "",
+          "gpudriver": "",
+          "deviceprofile": "WindowsEditor",
+          "largeworldcoordinates": "1",
+          "raytracing": "0",
+          "iris": "0",
+          "nclruntag": "2026-11-21_100000_s4a32b_C1_A_N32_r1",
+          "nclconfig": "C1",
+          "nclclients": "32",
+          "nclworkloadhash": "0x680F4C7A",
+          "csvid": "ADEFF37E4A039E6CA8C08C9197D39CCB",
+          "targetframerate": "165",
+          "starttimestamp": "1795235442",
+          "namedevents": "0",
+          "hasgtstalls": "0",
+          "vsyncenabled": "0",
+          "csvbench_timingstat_ns": "39.455000",
+          "csvbench_customstat_ns": "25.922500",
+          "csvbench_duration_ms": "2.615400",
+          "endtimestamp": "1795235505",
+          "captureduration": "63.025205",
+          "csvmaxfilebytesreached": "0",
+          "commandline": "D:\\UNREAL PORTFOLIO\\P05_NetCostLab\\NetCostLab\\NetCostLab.uproject\" /Engine/Maps/Templates/Template_Default -server -abslog=\"D:\\UNREAL PORTFOLIO\\P05_NetCostLab\\Benchmarks\\Raw\\2026-11-21_100000_s4a32b\\2026-11-21_100000_s4a32b_C1_A_N32_r1_server.log\" -UseIrisReplication=0 -dpcvars=Net.IsPushModelEnabled=0 -ini:Engine:[/Script/OnlineSubsystemUtils.IpNetDriver]:MaxClientRate=1000000",
+          "/script/onlinesubsystemutils.ipnetdriver]:maxinternetclientrate=1000000": "[/Script/Engine.Player]:ConfiguredInternetSpeed=1000000 -NCLClients=32 -NCLWarmup=20.0 -NCLCaptureFrames=1800 -NCLSettle=5.0 -NCLSeed=1 -NCLRunTag=2026-11-21_100000_s4a32b_C1_A_N32_r1 -NCLConfig=C1 -NCLOutDir=\"D:\\UNREAL PORTFOLIO\\P05_NetCostLab\\Benchmarks\\Raw\\2026-11-21_100000_s4a32b\" -NCLExit -log -unattended -nosplash -nosound -traceautostart=0 -NoLiveCoding\""
+        },
+        "events": {
+          "NetCostLab/BenchStart": 1,
+          "GC": 1,
+          "NetCostLab/BenchEnd": 1
+        },
+        "columns": {
+          "FrameTime": {
+            "n": 1800,
+            "mean": 35.02037722222222,
+            "min": 32.3655,
+            "median": 33.41885,
+            "p95": 34.290985,
+            "p99": 92.669536,
+            "max": 105.7506
+          },
+          "Exclusive/GameThread/ServerReplicateActors": {
+            "n": 1800,
+            "mean": 18.31756361111111,
+            "min": 4.2606,
+            "median": 15.7058,
+            "p95": 26.487639999999995,
+            "p99": 83.928832,
+            "max": 95.0201
+          },
+          "Exclusive/GameThread/NetworkOutgoing": {
+            "n": 1800,
+            "mean": 0.08800644444444444,
+            "min": 0.0607,
+            "median": 0.077,
+            "p95": 0.11802999999999997,
+            "p99": 0.15210100000000001,
+            "max": 10.5239
+          },
+          "Exclusive/GameThread/NetworkIncoming": {
+            "n": 1800,
+            "mean": 0.45446966666666666,
+            "min": 0.1071,
+            "median": 0.41745,
+            "p95": 0.7314099999999996,
+            "p99": 1.4987789999999999,
+            "max": 4.4235
+          },
+          "NetCostLab/BusyMsPrevFrame": {
+            "n": 1800,
+            "mean": 20.932468722222225,
+            "min": 5.944,
+            "median": 17.93425,
+            "p95": 29.812609999999975,
+            "p99": 92.667395,
+            "max": 105.7541
+          },
+          "NetCostLab/OutBytes": {
+            "n": 1800,
+            "mean": 79200.43944444445,
+            "min": 17472.0,
+            "median": 77139.5,
+            "p95": 102570.65,
+            "p99": 156585.23,
+            "max": 158754.0
+          },
+          "NetCostLab/SatConnections": {
+            "n": 1800,
+            "mean": 0.0,
+            "min": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "NetCostLab/Clients": {
+            "n": 1800,
+            "mean": 32.0,
+            "min": 32.0,
+            "median": 32.0,
+            "p95": 32.0,
+            "p99": 32.0,
+            "max": 32.0
+          },
+          "NetFlushMs": {
+            "n": 1800,
+            "mean": 18.405570055555557,
+            "min": 4.3369,
+            "median": 15.7844,
+            "p95": 26.591299999999993,
+            "p99": 84.049617,
+            "max": 95.1583
+          }
+        }
+      },
+      "server_report": {
+        "run_tag": "2026-11-21_100000_s4a32b_C1_A_N32_r1",
+        "config": "C1",
+        "workload_hash": "0x680F4C7A",
+        "window_seconds": 63.027465898543596,
+        "window_frames": 1800,
+        "long_frames": 47,
+        "saturated_connection_frames": 0,
+        "state_changes": 8069,
+        "anchor_drift_ms": 7.450580596923828e-06,
+        "connections": [
+          {
+            "slot": 0,
+            "out_bytes": 4683746,
+            "bytes_per_second": 74312.77671133894,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 1,
+            "out_bytes": 4631807,
+            "bytes_per_second": 73488.7074066392,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 3,
+            "out_bytes": 4621595,
+            "bytes_per_second": 73326.68280586533,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 4,
+            "out_bytes": 4654095,
+            "bytes_per_second": 73842.33101631879,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 2,
+            "out_bytes": 4678260,
+            "bytes_per_second": 74225.7352934144,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 5,
+            "out_bytes": 4051122,
+            "bytes_per_second": 64275.501834726485,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 6,
+            "out_bytes": 4309880,
+            "bytes_per_second": 68380.9818236654,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 8,
+            "out_bytes": 4556793,
+            "bytes_per_second": 72298.52787251749,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 7,
+            "out_bytes": 4556814,
+            "bytes_per_second": 72298.86106059194,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 11,
+            "out_bytes": 4422303,
+            "bytes_per_second": 70164.69624716719,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 9,
+            "out_bytes": 4238176,
+            "bytes_per_second": 67243.31907651603,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 20,
+            "out_bytes": 4598455,
+            "bytes_per_second": 72959.54128002247,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 13,
+            "out_bytes": 4428895,
+            "bytes_per_second": 70269.28557034594,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 12,
+            "out_bytes": 4636425,
+            "bytes_per_second": 73561.97705081993,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 14,
+            "out_bytes": 4490438,
+            "bytes_per_second": 71245.73288775937,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 10,
+            "out_bytes": 4287070,
+            "bytes_per_second": 68019.07611042098,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 16,
+            "out_bytes": 4026998,
+            "bytes_per_second": 63892.74806768098,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 17,
+            "out_bytes": 4493945,
+            "bytes_per_second": 71301.375296192,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 15,
+            "out_bytes": 4650874,
+            "bytes_per_second": 73791.22631213814,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 18,
+            "out_bytes": 4656763,
+            "bytes_per_second": 73884.66176787231,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 19,
+            "out_bytes": 4488034,
+            "bytes_per_second": 71207.5907862846,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 21,
+            "out_bytes": 4670437,
+            "bytes_per_second": 74101.61480263356,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 22,
+            "out_bytes": 4629781,
+            "bytes_per_second": 73456.56269050446,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 23,
+            "out_bytes": 3976889,
+            "bytes_per_second": 63097.71372375445,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 25,
+            "out_bytes": 4511286,
+            "bytes_per_second": 71576.50931519117,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 24,
+            "out_bytes": 4112570,
+            "bytes_per_second": 65250.441872755524,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 29,
+            "out_bytes": 4589758,
+            "bytes_per_second": 72821.55381890513,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 28,
+            "out_bytes": 4488786,
+            "bytes_per_second": 71219.52209256956,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 27,
+            "out_bytes": 4038637,
+            "bytes_per_second": 64077.413591418444,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 26,
+            "out_bytes": 4349751,
+            "bytes_per_second": 69013.57904824968,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 30,
+            "out_bytes": 4560216,
+            "bytes_per_second": 72352.83752865232,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 31,
+            "out_bytes": 4470192,
+            "bytes_per_second": 70924.50785179505,
+            "saturated_frames": 0
+          }
+        ]
+      },
+      "bytes_per_second_per_client": {
+        "n": 32,
+        "mean": 70683.86226921022,
+        "min": 63097.71372375445,
+        "median": 71438.94230569158,
+        "p95": 74157.46902348494,
+        "p99": 74285.79387178233,
+        "max": 74312.77671133894
+      },
+      "saturated_share": 0.0,
+      "client_reports": 32,
+      "client_fps_min": 23.45962099589008,
+      "client_fps_max": 23.569728634542404,
+      "client_bytes_per_second_median": 71414.94743386547,
+      "all_clients_reported": true,
+      "correctness": {
+        "changes": 8069,
+        "clients": [
+          {
+            "client": "00",
+            "slot": 7,
+            "first_states": 86,
+            "received": 7858,
+            "not_received": 211,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "01",
+            "slot": 16,
+            "first_states": 191,
+            "received": 7050,
+            "not_received": 1019,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "02",
+            "slot": 6,
+            "first_states": 181,
+            "received": 7512,
+            "not_received": 557,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "03",
+            "slot": 1,
+            "first_states": 42,
+            "received": 7971,
+            "not_received": 98,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "04",
+            "slot": 27,
+            "first_states": 159,
+            "received": 6968,
+            "not_received": 1101,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "05",
+            "slot": 18,
+            "first_states": 41,
+            "received": 8002,
+            "not_received": 67,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "06",
+            "slot": 25,
+            "first_states": 135,
+            "received": 7756,
+            "not_received": 313,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "07",
+            "slot": 24,
+            "first_states": 193,
+            "received": 7062,
+            "not_received": 1007,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "08",
+            "slot": 31,
+            "first_states": 298,
+            "received": 7706,
+            "not_received": 363,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "09",
+            "slot": 4,
+            "first_states": 34,
+            "received": 7988,
+            "not_received": 81,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "10",
+            "slot": 13,
+            "first_states": 92,
+            "received": 7635,
+            "not_received": 434,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "11",
+            "slot": 20,
+            "first_states": 71,
+            "received": 7911,
+            "not_received": 158,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "12",
+            "slot": 29,
+            "first_states": 115,
+            "received": 7914,
+            "not_received": 155,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "13",
+            "slot": 28,
+            "first_states": 83,
+            "received": 7791,
+            "not_received": 278,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "14",
+            "slot": 5,
+            "first_states": 152,
+            "received": 7161,
+            "not_received": 908,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "15",
+            "slot": -1,
+            "first_states": 152,
+            "error": "slot unknown",
+            "received": 7329,
+            "not_received": 740,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "16",
+            "slot": 26,
+            "first_states": 140,
+            "received": 7502,
+            "not_received": 567,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "17",
+            "slot": 11,
+            "first_states": 96,
+            "received": 7648,
+            "not_received": 421,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "18",
+            "slot": 19,
+            "first_states": 94,
+            "received": 7739,
+            "not_received": 330,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "19",
+            "slot": 22,
+            "first_states": 66,
+            "received": 7944,
+            "not_received": 125,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "20",
+            "slot": 3,
+            "first_states": 43,
+            "received": 7966,
+            "not_received": 103,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "21",
+            "slot": 8,
+            "first_states": 70,
+            "received": 7912,
+            "not_received": 157,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "22",
+            "slot": 10,
+            "first_states": 154,
+            "received": 7411,
+            "not_received": 658,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "23",
+            "slot": 21,
+            "first_states": 38,
+            "received": 8013,
+            "not_received": 56,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "24",
+            "slot": 12,
+            "first_states": 60,
+            "received": 7968,
+            "not_received": 101,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "25",
+            "slot": 30,
+            "first_states": 182,
+            "received": 7862,
+            "not_received": 207,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "26",
+            "slot": 23,
+            "first_states": 205,
+            "received": 6894,
+            "not_received": 1175,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "27",
+            "slot": 14,
+            "first_states": 84,
+            "received": 7738,
+            "not_received": 331,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "28",
+            "slot": 15,
+            "first_states": 35,
+            "received": 7986,
+            "not_received": 83,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "29",
+            "slot": 17,
+            "first_states": 128,
+            "received": 7805,
+            "not_received": 264,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "30",
+            "slot": 0,
+            "first_states": 17,
+            "received": 8045,
+            "not_received": 24,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          },
+          {
+            "client": "31",
+            "slot": 2,
+            "first_states": 22,
+            "received": 8031,
+            "not_received": 38,
+            "mismatches": 0,
+            "relevancy_misses": 0
+          }
+        ],
+        "totals": {
+          "mismatches": 0,
+          "relevancy_misses": 0,
+          "not_received": 12130,
+          "first_states": 3459,
+          "clients_without_slot": 1
+        },
+        "staleness_ms": {
+          "threat": {
+            "n": 1818,
+            "mean": 52.806652807789405,
+            "min": 4.847999662160873,
+            "median": 52.518997341394424,
+            "p95": 90.96185006201266,
+            "p99": 112.95019846409554,
+            "max": 130.8399997651577
+          },
+          "ambient": {
+            "n": 244260,
+            "mean": 51.67804208452892,
+            "min": 2.041999250650406,
+            "median": 51.14499852061272,
+            "p95": 89.2460010945797,
+            "p99": 112.89881978183985,
+            "max": 199.64200258255005
+          }
+        },
+        "position_error_cm": {
+          "threat": {
+            "count": 85429,
+            "negative": 0,
+            "p50": 23,
+            "p95": 46,
+            "p99": 70
+          },
+          "ambient": {
+            "count": 11477722,
+            "negative": 0,
+            "p50": 23,
+            "p95": 44,
+            "p99": 69
+          }
+        },
+        "position_age_ms": {
+          "threat": {
+            "count": 85429,
+            "negative": 0,
+            "p50": 49,
+            "p95": 90,
+            "p99": 142
+          },
+          "ambient": {
+            "count": 11477722,
+            "negative": 0,
+            "p50": 48,
+            "p95": 86,
+            "p99": 140
+          }
+        }
+      },
+      "priming": false,
+      "valid": false
+    },
+    {
+      "tag": "2026-11-21_100000_s4a32b_C4_A_N32_r1",
+      "config": "C4",
+      "clients": 32,
+      "loss": 0,
+      "rate": 1000000,
+      "server_command": [
+        "D:\\UNREAL PORTFOLIO\\P05_NetCostLab\\NetCostLab\\NetCostLab.uproject",
+        "/Engine/Maps/Templates/Template_Default",
+        "-server",
+        "-abslog=D:\\UNREAL PORTFOLIO\\P05_NetCostLab\\Benchmarks\\Raw\\2026-11-21_100000_s4a32b\\2026-11-21_100000_s4a32b_C4_A_N32_r1_server.log",
+        "-UseIrisReplication=1",
+        "-dpcvars=Net.IsPushModelEnabled=1",
+        "-ini:Engine:[/Script/OnlineSubsystemUtils.IpNetDriver]:MaxClientRate=1000000,[/Script/OnlineSubsystemUtils.IpNetDriver]:MaxInternetClientRate=1000000,[/Script/Engine.Player]:ConfiguredInternetSpeed=1000000",
+        "-NCLClients=32",
+        "-NCLWarmup=20.0",
+        "-NCLCaptureFrames=1800",
+        "-NCLSettle=5.0",
+        "-NCLSeed=1",
+        "-NCLRunTag=2026-11-21_100000_s4a32b_C4_A_N32_r1",
+        "-NCLConfig=C4",
+        "-NCLOutDir=D:\\UNREAL PORTFOLIO\\P05_NetCostLab\\Benchmarks\\Raw\\2026-11-21_100000_s4a32b",
+        "-NCLExit",
+        "-log",
+        "-unattended",
+        "-nosplash",
+        "-nosound",
+        "-traceautostart=0",
+        "-NoLiveCoding"
+      ],
+      "client_command_0": [
+        "127.0.0.1",
+        "-nullrhi",
+        "-abslog=D:\\UNREAL PORTFOLIO\\P05_NetCostLab\\Benchmarks\\Raw\\2026-11-21_100000_s4a32b\\2026-11-21_100000_s4a32b_C4_A_N32_r1_client00.log",
+        "-UseIrisReplication=1",
+        "-ini:Engine:[/Script/OnlineSubsystemUtils.IpNetDriver]:MaxClientRate=1000000,[/Script/OnlineSubsystemUtils.IpNetDriver]:MaxInternetClientRate=1000000,[/Script/Engine.Player]:ConfiguredInternetSpeed=1000000",
+        "-NCLRunTag=2026-11-21_100000_s4a32b_C4_A_N32_r1",
+        "-NCLOutDir=D:\\UNREAL PORTFOLIO\\P05_NetCostLab\\Benchmarks\\Raw\\2026-11-21_100000_s4a32b",
+        "-NCLClientIndex=0",
+        "-NCLClientFPS=30",
+        "-NCLExit",
+        "-log",
+        "-unattended",
+        "-nosplash",
+        "-nosound",
+        "-traceautostart=0",
+        "-NoLiveCoding"
+      ],
+      "server_exit": 0,
+      "client_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inherited_masks": [
+        "0xFFFF",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000",
+        "0xFF0000"
+      ],
+      "wall_seconds": 119.0,
+      "csv": {
+        "file": "2026-11-21_100000_s4a32b_C4_A_N32_r1_server.csv",
+        "frames": 1800,
+        "finalised": true,
+        "metadata": {
+          "hasheaderrowatend": "1",
+          "eventtimestamps": "1",
+          "platform": "Windows",
+          "config": "Development",
+          "buildversion": "++UE5+Release-5.8-CL-58902052",
+          "engineversion": "5.8.4-58902052+++UE5+Release-5.8",
+          "enginereleaseversion": "5.8.4",
+          "os": "Windows 11 (25H2) [10.0.26200.9974]",
+          "cpu": "GenuineIntel|Intel(R) Core(TM) i7-14650HX",
+          "pgoenabled": "0",
+          "pgoprofilingenabled": "0",
+          "ltoenabled": "0",
+          "asan": "0",
+          "mergedmodules": "0",
+          "compacttset": "0",
+          "loginid": "cb4377c742481910ba0f5999e88874c8",
+          "llm": "0",
+          "zenstreaming": "0",
+          "systemresolution.resx": "1280",
+          "systemresolution.resy": "720",
+          "extradevelopmentmemorymb": "0",
+          "verbatimrhiname": "Null",
+          "rhiname": "Null",
+          "rhifeaturelevel": "SM6",
+          "shaderplatform": "PCD3D_SM6",
+          "gpu": "",
+          "gpudriver": "",
+          "deviceprofile": "WindowsEditor",
+          "largeworldcoordinates": "1",
+          "raytracing": "0",
+          "iris": "1",
+          "nclruntag": "2026-11-21_100000_s4a32b_C4_A_N32_r1",
+          "nclconfig": "C4",
+          "nclclients": "32",
+          "nclworkloadhash": "0x680F4C7A",
+          "csvid": "6C8B86844FAC9D9BC97AF5A88BCC7E3C",
+          "targetframerate": "165",
+          "starttimestamp": "1795235566",
+          "namedevents": "0",
+          "hasgtstalls": "0",
+          "vsyncenabled": "0",
+          "csvbench_timingstat_ns": "46.507500",
+          "csvbench_customstat_ns": "29.352500",
+          "csvbench_duration_ms": "3.034600",
+          "endtimestamp": "1795235626",
+          "captureduration": "60.172473",
+          "csvmaxfilebytesreached": "0",
+          "commandline": "D:\\UNREAL PORTFOLIO\\P05_NetCostLab\\NetCostLab\\NetCostLab.uproject\" /Engine/Maps/Templates/Template_Default -server -abslog=\"D:\\UNREAL PORTFOLIO\\P05_NetCostLab\\Benchmarks\\Raw\\2026-11-21_100000_s4a32b\\2026-11-21_100000_s4a32b_C4_A_N32_r1_server.log\" -UseIrisReplication=1 -dpcvars=Net.IsPushModelEnabled=1 -ini:Engine:[/Script/OnlineSubsystemUtils.IpNetDriver]:MaxClientRate=1000000",
+          "/script/onlinesubsystemutils.ipnetdriver]:maxinternetclientrate=1000000": "[/Script/Engine.Player]:ConfiguredInternetSpeed=1000000 -NCLClients=32 -NCLWarmup=20.0 -NCLCaptureFrames=1800 -NCLSettle=5.0 -NCLSeed=1 -NCLRunTag=2026-11-21_100000_s4a32b_C4_A_N32_r1 -NCLConfig=C4 -NCLOutDir=\"D:\\UNREAL PORTFOLIO\\P05_NetCostLab\\Benchmarks\\Raw\\2026-11-21_100000_s4a32b\" -NCLExit -log -unattended -nosplash -nosound -traceautostart=0 -NoLiveCoding\""
+        },
+        "events": {
+          "NetCostLab/BenchStart": 1,
+          "GC": 1,
+          "NetCostLab/BenchEnd": 1
+        },
+        "columns": {
+          "FrameTime": {
+            "n": 1800,
+            "mean": 33.428966555555554,
+            "min": 28.5482,
+            "median": 33.36345,
+            "p95": 34.124225,
+            "p99": 34.771358,
+            "max": 56.2451
+          },
+          "Exclusive/GameThread/ServerReplicateActors": {
+            "n": 1800,
+            "mean": 2.5396688888888885,
+            "min": 1.8081,
+            "median": 2.30795,
+            "p95": 3.87513,
+            "p99": 4.989361,
+            "max": 16.787
+          },
+          "Exclusive/GameThread/NetworkOutgoing": {
+            "n": 1800,
+            "mean": 0.12820594444444444,
+            "min": 0.0757,
+            "median": 0.111,
+            "p95": 0.21464499999999997,
+            "p99": 0.34363299999999997,
+            "max": 4.0242
+          },
+          "Exclusive/GameThread/NetworkIncoming": {
+            "n": 1800,
+            "mean": 0.35919844444444443,
+            "min": 0.0839,
+            "median": 0.32275,
+            "p95": 0.55023,
+            "p99": 0.8830149999999999,
+            "max": 5.7371
+          },
+          "NetCostLab/BusyMsPrevFrame": {
+            "n": 1800,
+            "mean": 7.435771222222222,
+            "min": 5.1394,
+            "median": 6.81545,
+            "p95": 10.922199999999998,
+            "p99": 18.171509,
+            "max": 56.2782
+          },
+          "NetCostLab/OutBytes": {
+            "n": 1800,
+            "mean": 45640.67055555555,
+            "min": 40433.0,
+            "median": 46149.5,
+            "p95": 48368.1,
+            "p99": 48871.44,
+            "max": 49632.0
+          },
+          "NetCostLab/SatConnections": {
+            "n": 1800,
+            "mean": 0.0,
+            "min": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "NetCostLab/Clients": {
+            "n": 1800,
+            "mean": 32.0,
+            "min": 32.0,
+            "median": 32.0,
+            "p95": 32.0,
+            "p99": 32.0,
+            "max": 32.0
+          },
+          "NetFlushMs": {
+            "n": 1800,
+            "mean": 2.6678748333333333,
+            "min": 1.891,
+            "median": 2.4250499999999997,
+            "p95": 4.0344,
+            "p99": 5.344456999999998,
+            "max": 17.046
+          }
+        }
+      },
+      "server_report": {
+        "run_tag": "2026-11-21_100000_s4a32b_C4_A_N32_r1",
+        "config": "C4",
+        "workload_hash": "0x680F4C7A",
+        "window_seconds": 60.17295670136809,
+        "window_frames": 1800,
+        "long_frames": 0,
+        "saturated_connection_frames": 0,
+        "state_changes": 7702,
+        "anchor_drift_ms": 0,
+        "connections": [
+          {
+            "slot": 0,
+            "out_bytes": 3000830,
+            "bytes_per_second": 49870.07726565268,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 1,
+            "out_bytes": 2756041,
+            "bytes_per_second": 45801.98732260964,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 2,
+            "out_bytes": 3090912,
+            "bytes_per_second": 51367.128514888565,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 3,
+            "out_bytes": 2947574,
+            "bytes_per_second": 48985.02851751979,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 4,
+            "out_bytes": 3015025,
+            "bytes_per_second": 50105.98058133065,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 5,
+            "out_bytes": 2008041,
+            "bytes_per_second": 33371.15392161451,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 6,
+            "out_bytes": 2319289,
+            "bytes_per_second": 38543.710117326984,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 8,
+            "out_bytes": 2785808,
+            "bytes_per_second": 46296.67798818106,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 7,
+            "out_bytes": 2568668,
+            "bytes_per_second": 42688.080174421586,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 9,
+            "out_bytes": 2173651,
+            "bytes_per_second": 36123.38696912628,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 10,
+            "out_bytes": 2312469,
+            "bytes_per_second": 38430.37016572968,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 11,
+            "out_bytes": 2462610,
+            "bytes_per_second": 40925.52759575482,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 12,
+            "out_bytes": 2956748,
+            "bytes_per_second": 49137.48903305553,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 13,
+            "out_bytes": 2336058,
+            "bytes_per_second": 38822.39012441427,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 14,
+            "out_bytes": 2552895,
+            "bytes_per_second": 42425.95245352066,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 15,
+            "out_bytes": 2954143,
+            "bytes_per_second": 49094.197160048054,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 16,
+            "out_bytes": 1925567,
+            "bytes_per_second": 32000.53820782618,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 19,
+            "out_bytes": 2722968,
+            "bytes_per_second": 45252.35503240761,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 17,
+            "out_bytes": 2540999,
+            "bytes_per_second": 42228.255669913386,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 18,
+            "out_bytes": 2970599,
+            "bytes_per_second": 49367.675494869945,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 20,
+            "out_bytes": 2670806,
+            "bytes_per_second": 44385.48720906175,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 21,
+            "out_bytes": 3005670,
+            "bytes_per_second": 49950.51207001206,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 22,
+            "out_bytes": 2894257,
+            "bytes_per_second": 48098.966024951806,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 23,
+            "out_bytes": 1930690,
+            "bytes_per_second": 32085.67612161401,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 24,
+            "out_bytes": 1913567,
+            "bytes_per_second": 31801.113073050856,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 25,
+            "out_bytes": 2674547,
+            "bytes_per_second": 44447.657994827954,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 26,
+            "out_bytes": 2249286,
+            "bytes_per_second": 37380.34697485391,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 27,
+            "out_bytes": 1944756,
+            "bytes_per_second": 32319.435617093153,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 29,
+            "out_bytes": 2731374,
+            "bytes_per_second": 45392.05233931773,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 28,
+            "out_bytes": 2502882,
+            "bytes_per_second": 41594.79834806081,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 30,
+            "out_bytes": 2534707,
+            "bytes_per_second": 42123.6904242462,
+            "saturated_frames": 0
+          },
+          {
+            "slot": 31,
+            "out_bytes": 2699770,
+            "bytes_per_second": 44866.833009364454,
+            "saturated_frames": 0
+          }
+        ]
+      },
+      "bytes_per_second_per_client": {
+        "n": 32,
+        "mean": 42665.14160989583,
+        "min": 31801.113073050856,
+        "median": 43536.78369174167,
+        "p95": 50020.47290010543,
+        "p99": 50976.172655485614,
+        "max": 51367.128514888565
+      },
+      "saturated_share": 0.0,
+      "client_reports": 32,
+      "client_fps_min": 22.23561939508963,
+      "client_fps_max": 22.345931950451277,
+      "client_bytes_per_second_median": 43539.25743108183,
+      "all_clients_reported": true,
+      "correctness": {
+        "changes": 7702,
+        "clients": [
+          {
+            "client": "00",
+            "slot": -1,
+            "first_states": 104,
+            "error": "slot unknown",
+            "received": 7238,
+            "not_received": 464,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "01",
+            "slot": -1,
+            "first_states": 439,
+            "error": "slot unknown",
+            "received": 6364,
+            "not_received": 1338,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "02",
+            "slot": -1,
+            "first_states": 183,
+            "error": "slot unknown",
+            "received": 6490,
+            "not_received": 1212,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "03",
+            "slot": -1,
+            "first_states": 74,
+            "error": "slot unknown",
+            "received": 7536,
+            "not_received": 166,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "04",
+            "slot": -1,
+            "first_states": 394,
+            "error": "slot unknown",
+            "received": 6881,
+            "not_received": 821,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "05",
+            "slot": -1,
+            "first_states": 200,
+            "error": "slot unknown",
+            "received": 6876,
+            "not_received": 826,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "06",
+            "slot": -1,
+            "first_states": 409,
+            "error": "slot unknown",
+            "received": 6286,
+            "not_received": 1416,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "07",
+            "slot": -1,
+            "first_states": 328,
+            "error": "slot unknown",
+            "received": 7261,
+            "not_received": 441,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "08",
+            "slot": -1,
+            "first_states": 341,
+            "error": "slot unknown",
+            "received": 7322,
+            "not_received": 380,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "09",
+            "slot": -1,
+            "first_states": 24,
+            "error": "slot unknown",
+            "received": 7628,
+            "not_received": 74,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "10",
+            "slot": -1,
+            "first_states": 108,
+            "error": "slot unknown",
+            "received": 7392,
+            "not_received": 310,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "11",
+            "slot": -1,
+            "first_states": 99,
+            "error": "slot unknown",
+            "received": 7444,
+            "not_received": 258,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "12",
+            "slot": -1,
+            "first_states": 55,
+            "error": "slot unknown",
+            "received": 7576,
+            "not_received": 126,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "13",
+            "slot": -1,
+            "first_states": 162,
+            "error": "slot unknown",
+            "received": 7291,
+            "not_received": 411,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "14",
+            "slot": -1,
+            "first_states": 52,
+            "error": "slot unknown",
+            "received": 7583,
+            "not_received": 119,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "15",
+            "slot": -1,
+            "first_states": 84,
+            "error": "slot unknown",
+            "received": 7513,
+            "not_received": 189,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "16",
+            "slot": -1,
+            "first_states": 232,
+            "error": "slot unknown",
+            "received": 6384,
+            "not_received": 1318,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "17",
+            "slot": -1,
+            "first_states": 213,
+            "error": "slot unknown",
+            "received": 6930,
+            "not_received": 772,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "18",
+            "slot": -1,
+            "first_states": 63,
+            "error": "slot unknown",
+            "received": 7498,
+            "not_received": 204,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "19",
+            "slot": -1,
+            "first_states": 197,
+            "error": "slot unknown",
+            "received": 6703,
+            "not_received": 999,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "20",
+            "slot": -1,
+            "first_states": 22,
+            "error": "slot unknown",
+            "received": 7646,
+            "not_received": 56,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "21",
+            "slot": -1,
+            "first_states": 121,
+            "error": "slot unknown",
+            "received": 7281,
+            "not_received": 421,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "22",
+            "slot": -1,
+            "first_states": 120,
+            "error": "slot unknown",
+            "received": 7047,
+            "not_received": 655,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "23",
+            "slot": -1,
+            "first_states": 316,
+            "error": "slot unknown",
+            "received": 7281,
+            "not_received": 421,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "24",
+            "slot": -1,
+            "first_states": 330,
+            "error": "slot unknown",
+            "received": 7443,
+            "not_received": 259,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "25",
+            "slot": -1,
+            "first_states": 43,
+            "error": "slot unknown",
+            "received": 7568,
+            "not_received": 134,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "26",
+            "slot": -1,
+            "first_states": 121,
+            "error": "slot unknown",
+            "received": 7100,
+            "not_received": 602,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "27",
+            "slot": -1,
+            "first_states": 118,
+            "error": "slot unknown",
+            "received": 7332,
+            "not_received": 370,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "28",
+            "slot": -1,
+            "first_states": 357,
+            "error": "slot unknown",
+            "received": 7225,
+            "not_received": 477,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "29",
+            "slot": -1,
+            "first_states": 237,
+            "error": "slot unknown",
+            "received": 6290,
+            "not_received": 1412,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "30",
+            "slot": -1,
+            "first_states": 68,
+            "error": "slot unknown",
+            "received": 7527,
+            "not_received": 175,
+            "mismatches": 0,
+            "relevancy_misses": null
+          },
+          {
+            "client": "31",
+            "slot": -1,
+            "first_states": 45,
+            "error": "slot unknown",
+            "received": 7578,
+            "not_received": 124,
+            "mismatches": 0,
+            "relevancy_misses": null
+          }
+        ],
+        "totals": {
+          "mismatches": 0,
+          "relevancy_misses": 0,
+          "not_received": 16950,
+          "first_states": 5659,
+          "clients_without_slot": 32
+        },
+        "staleness_ms": {
+          "threat": {
+            "n": 0
+          },
+          "ambient": {
+            "n": 229514,
+            "mean": 95.44935041882465,
+            "min": 2.9749982059001923,
+            "median": 64.7130012512207,
+            "p95": 296.7976480722423,
+            "p99": 337.8564804047346,
+            "max": 416.27199947834015
+          }
+        },
+        "position_error_cm": {
+          "threat": {
+            "count": 0
+          },
+          "ambient": {
+            "count": 10248197,
+            "negative": 0,
+            "p50": 28,
+            "p95": 140,
+            "p99": 172
+          }
+        },
+        "position_age_ms": {
+          "threat": {
+            "count": 0
+          },
+          "ambient": {
+            "count": 10248197,
+            "negative": 0,
+            "p50": 58,
+            "p95": 288,
+            "p99": 330
+          }
+        }
+      },
+      "priming": false,
+      "valid": false
+    }
+  ]
+}

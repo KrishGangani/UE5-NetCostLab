@@ -63,4 +63,6 @@ private:
 	/** Drones under the prioritiser, with their Iris handles. */
 	TMap<TWeakObjectPtr<const ANCLDrone>, UE::Net::FNetRefHandle> Assigned;
 	int32 DronesSeen = 0;
+	/** The assigned count last logged, so "all assigned" is logged once per count, not once per frame. */
+	int32 LoggedAssigned = INDEX_NONE;
 };

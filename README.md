@@ -5,10 +5,12 @@
 **Domain:** Multiplayer & network optimisation · **Difficulty:** ★★★★☆ · **Engine:** UE 5.8.4
 
 > **Status: v1.0, smallest working form (2026-11-21).** The workload, the measurement harness, the correctness tools, C6 and the gameplay-aware Iris prioritiser (C5) are built, tested and running. The planned benchmark campaign (N = 16/32, the bandwidth cap, packet loss, all six configurations) was **not run** (owner direction). The numbers below come from 8-client runs only, and every success criterion that needs the campaign is marked *not measured* ([09](Explanation/09_Testing_And_Benchmarks.md#success-criteria-01-65-from-the-data-that-exists)).
+>
+> **Re-checked 2026-12-21:** both targets rebuilt from scratch with 0 errors and 0 warnings, 8 of 8 automation tests pass, the packaged build runs; one logging bug fixed. Nothing new was measured, and the list of what is deliberately not done is in [09](Explanation/09_Testing_And_Benchmarks.md#re-check-of-2026-12-21-build-tests-code-reading).
 
 | Phase | 1 Problem | 2 Research | 3 Architecture | 4 Foundation | 5 Implementation | 6 Explanation | 7 Testing | 8 Profiling | 9 Review | 10 Portfolio |
 |---|---|---|---|---|---|---|---|---|---|---|
-| State | ✓ | ✓ | ✓ final | ✓ core done (S1–S3, S5–S7 code; no S4/S5 campaign, no S8) | ✓ | ✓ tools validated (S3) | campaign not run | S1–S3 reviewed | — |
+| State | ✓ | ✓ | ✓ final | ✓ | ✓ core done (S1–S3, S5–S7 code; no S4/S5 campaign, no S8) | ✓ | ✓ tools validated (S3); edge cases and soak not run | campaign not run | S1–S3 reviewed; all source re-read 2026-12-21 | results for N = 8 only; no charts beyond this page, no video |
 
 ---
 
@@ -78,7 +80,7 @@ xychart-beta
 How to read this honestly:
 - **C1 vs C5 changes two things at once**: Iris and our term. Iris alone (C4, measured in steps S2/S3 under the same conditions) ran at 0.86–0.88 ms and 43.6 kB/s per client, so the CPU and bandwidth gap to C1 comes from Iris, not from the prioritiser. Iris's distance model also spreads far drones out in time (ambient p95 about 300 ms in both C4 and C5).
 - The server is the editor binary (the launcher engine has no Server target), so only comparisons are meaningful.
-- Not measured: N = 16/32, scaling slopes, the bandwidth cap, packet loss, C2/C3/C6 runs (SC3–SC8). The tools for all of these exist (`Tools/run_bench.py`, `Tools/divergence.py`).
+- Not measured: N = 16/32, scaling slopes, the bandwidth cap, packet loss, C2/C3/C6 runs (SC3–SC8). The tools for all of these exist (`Tools/run_bench.py`, `Tools/divergence.py`), with one known obstacle: in the only N = 32 attempt, the 32 clients reached 22–23 fps on the eight efficiency cores instead of their 30, which the run script rightly marks invalid ([09](Explanation/09_Testing_And_Benchmarks.md#re-check-of-2026-12-21-build-tests-code-reading)).
 
 The measurement tools were checked before use: 100 ms of added server lag raised both measured staleness and position age by 117 ms. That is the lag plus the wait for the next 33 ms connection tick, where the engine releases a lagged packet ([09](Explanation/09_Testing_And_Benchmarks.md) S3-c).
 
@@ -104,9 +106,9 @@ The UE project is in [NetCostLab/](NetCostLab/) (UE 5.8.4, C++):
 | [01b_Research_Findings](Explanation/01b_Research_Findings.md) | Phase 2: verified engine behaviour (UE 5.8.4), the launcher-engine limits, existing work, and what they changed |
 | [02_System_Architecture](Explanation/02_System_Architecture.md) | Final v1.0: modules, classes, the prioritiser, data flow, per-tick flow, defaults, safety rules, rejected alternatives |
 | [03_Implementation_Roadmap](Explanation/03_Implementation_Roadmap.md) | The small, ordered build steps; baselines captured before the prioritiser exists |
-| [04](Explanation/04_CPP_Fundamentals.md) · [05](Explanation/05_Line_By_Line_Code_Explanation.md) · [06](Explanation/06_Unreal_APIs_And_Macros.md) · [07](Explanation/07_Common_Mistakes.md) | C++ fundamentals, line-by-line code, APIs and macros, common mistakes. Written step by step with the code (current to Phase 4) |
-| [09](Explanation/09_Testing_And_Benchmarks.md) | Every check so far, with its command and result |
-| [08](Explanation/08_Debugging_And_Profiling.md) · [10](Explanation/10_Interview_Questions.md) · [11](Explanation/11_Optimization_Decisions.md) · [12](Explanation/12_Future_Scalability.md) | Debugging and profiling, interview questions, optimisation decisions, future scalability. Filled in during Phases 5–10 |
+| [04](Explanation/04_CPP_Fundamentals.md) · [05](Explanation/05_Line_By_Line_Code_Explanation.md) · [06](Explanation/06_Unreal_APIs_And_Macros.md) · [07](Explanation/07_Common_Mistakes.md) | C++ fundamentals, line-by-line code, APIs and macros, common mistakes. Written step by step with the code (current to the code as built) |
+| [09](Explanation/09_Testing_And_Benchmarks.md) | Every check so far, with its command and result; the success-criteria table; the 2026-12-21 re-check with the list of what is deliberately not done |
+| [08](Explanation/08_Debugging_And_Profiling.md) · [10](Explanation/10_Interview_Questions.md) · [11](Explanation/11_Optimization_Decisions.md) · [12](Explanation/12_Future_Scalability.md) | Debugging and profiling (what a run leaves behind and how to read it), interview questions, the performance decisions that have evidence (no optimisation is claimed), future scalability |
 | [Phase2_Raw_Notes/](Explanation/Phase2_Raw_Notes/README.md) | The audit trail behind `01b` |
 | [Research/](Explanation/Research/) | The portfolio-wide research this project draws on: job market, technical challenges, existing solutions, local engine verification |
 

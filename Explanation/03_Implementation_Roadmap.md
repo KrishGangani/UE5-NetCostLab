@@ -11,7 +11,7 @@
 
 ---
 
-**Progress (2026-11-21):** Phases 1–3 ✅. **Phase 4 ✅** (F1–F4, plus the re-check F-5 after the Iris sub-object-list fix; `09`). The Phase 2 probe and all Phase 4 checks ran in one queue job (`Tools\foundation_job.py`). **Phase 5 (finished in its smallest working form, owner direction 2026-11-21):** S1 ✅, S2 ✅, S3 ✅, C6 and the prioritiser (S5/S6 code) ✅, C5 integration (S7) ✅, final job ✅ (`09`). **Not done:** S4 calibration, the S5 baselines, Scenario B, S8 (demo client).
+**Progress (2026-11-21):** Phases 1–3 ✅. **Phase 4 ✅** (F1–F4, plus the re-check F-5 after the Iris sub-object-list fix; `09`). The Phase 2 probe and all Phase 4 checks ran in one queue job (`Tools\foundation_job.py`). **Phase 5 (finished in its smallest working form, owner direction 2026-11-21):** S1 ✅, S2 ✅, S3 ✅, C6 and the prioritiser (S5/S6 code) ✅, C5 integration (S7) ✅, final job ✅ (`09`). **Not done:** S4 calibration, the S5 baselines, Scenario B, S8 (demo client). **Re-check of 2026-12-21 (owner direction: the project must build, be correct and pass its tests; no new features, no campaign):** one bug fixed in `UNCLFocusSubsystem`, builds and tests re-run, docs corrected; the steps listed as not done stay not done, on purpose (`09`, "Re-check of 2026-12-21").
 
 ## Phase 4: Foundation (no gameplay code yet)
 

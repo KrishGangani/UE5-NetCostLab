@@ -1,0 +1,29 @@
+{
+  "batch": "2026-11-21_095959_s4n32",
+  "purpose": "step checks 's4n32'",
+  "engine": "UE 5.8.4 (CL 58902052), launcher build",
+  "steps": {
+    "bench1": {
+      "command": [
+        "%USERPROFILE%\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-I",
+        "-u",
+        "D:\\UNREAL PORTFOLIO\\P05_NetCostLab\\Tools\\run_bench.py",
+        "--configs",
+        "C1,C4",
+        "--clients",
+        "32",
+        "--runs",
+        "1",
+        "--no-prime",
+        "--label",
+        "s4a32b"
+      ],
+      "exit_code": 1,
+      "seconds": 235.2,
+      "warning_lines": 0,
+      "error_lines": 0,
+      "samples": []
+    }
+  }
+}

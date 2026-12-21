@@ -2,7 +2,7 @@
 
 > *"This was the problem. This was my investigation. This was my solution. These were my technical decisions. This was how I measured the results."*
 
-**Status (2026-11-21):** Phases 1–4 are done: problem in `01`, verified research in `01b`, final architecture v1.0 in `02`, build steps in `03`, and the foundation (UE project, plugin, scripts; editor and game builds with 0 warnings; packaged smoke run; packaged headless clients joining an editor-binary dedicated server) in `09`. There is no gameplay code yet, and **no results exist yet**.
+**Status (2026-12-21):** v1.0 in its smallest working form (closed 2026-11-21, re-checked 2026-12-21). The workload, the measurement harness, the correctness tools, C6 and the gameplay-aware Iris prioritiser (C5) are built and tested: both targets build with 0 warnings and 8 of 8 automation tests pass (`09`). Results exist for 8 clients only (two runs each of C1 and C5); the planned benchmark campaign was not run, so SC3–SC8 are not measured (`09`, success-criteria table).
 
 ---
 

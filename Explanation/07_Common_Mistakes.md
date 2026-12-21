@@ -1,6 +1,6 @@
 # 07 · Common Mistakes: NetCostLab
 
-**Rule:** for every module, how to **identify**, **prevent** and **debug** the mistakes it invites. Current to **Phase 5, step S3**; later steps add their mistakes.
+**Rule:** for every module, how to **identify**, **prevent** and **debug** the mistakes it invites. Current to the code as built (v1.0: steps S1–S3 and S4–S7, and the 2026-12-21 re-check).
 
 ---
 
@@ -86,3 +86,4 @@
 | S4-1 | **Running more players than the game session allows** | Clients 17–32 fail with "Server full" (PreLogin failure) and the server waits for players that never come | `[/Script/Engine.GameSession] MaxPlayers=64` (the engine default is 16, `BaseGame.ini:67–68`) | Count `Join succeeded` in the server log against N |
 | S6-1 | **Mapping Iris indices to objects through private headers** | Code that does not link against an installed engine, or breaks on the next version | Capture the index in `AddObject` during `SetPrioritizer` (`05` F2) | `c5_assign_failures` in the server report |
 | S7-1 | **Assigning a drone before it replicates** | `GetReplicatedRefHandle` is invalid at spawn; every assignment fails | Retry from a pending list each tick | `c5_pending` in the server report |
+| S7-2 | **A "done" log line inside a function that a tick can keep calling** | With `-NCLDrones=0` in C5, `AssignPendingDrones` runs every frame (`DronesSeen == 0`) and wrote "0 drones assigned" 30 times per second: a log that grows without end and a file write inside the measured frame. Found by reading the code on 2026-12-21; no measured run was affected, because every measured run has 256 drones | Remember what was last logged (`LoggedAssigned`) and log only when it changes | Count the line in the server log: it must appear once per run |

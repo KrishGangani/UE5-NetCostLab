@@ -1,6 +1,6 @@
 # 06 · Unreal APIs And Macros: NetCostLab
 
-**Rule:** only APIs this project actually uses, each in the same eight points: 1 what it is · 2 why it exists · 3 how it works · 4 when to use it · 5 when not to · 6 common mistakes · 7 a small example · 8 how this project uses it. Every engine claim is checked in the UE 5.8.4 source. Current to **Phase 5, step S3**; later steps add their APIs.
+**Rule:** only APIs this project actually uses, each in the same eight points: 1 what it is · 2 why it exists · 3 how it works · 4 when to use it · 5 when not to · 6 common mistakes · 7 a small example · 8 how this project uses it. Every engine claim is checked in the UE 5.8.4 source. Current to the code as built (v1.0: steps S1–S3, and the S5–S7 code in #28 and #29).
 
 | # | API | First used in |
 |---|---|---|

@@ -13,6 +13,8 @@ Every number in this project's write-up must trace back to a file in this folder
 7. **Statistics:** median, p95 and p99 per run (linear-interpolation percentiles), then the median across runs with the [min–max] across runs. Slopes are least-squares fits over N = 8/16/32 and are never extrapolated.
 8. **The environment is recorded with every batch** (below), automatically, by the run script.
 
+**State on 2026-12-21.** Rules 1, 6 and 7 describe the planned campaign (S5 baselines, Scenario A and B, slopes), which was **not run**. The only measured batch is `2026-11-21_110518_finalb` (C1 and C5, N = 8, two interleaved runs each after a priming run, 900-frame windows). Every other batch in the run log below is a tool or build check, and its numbers are not results.
+
 ## Folders
 
 | Folder | What goes in it | Rule |
@@ -26,7 +28,7 @@ Every number in this project's write-up must trace back to a file in this folder
 
 - `<Config>`: `C1` legacy · `C2` legacy + push · `C3` Replication Graph · `C4` Iris · `C5` Iris + gameplay prioritiser · `C6` legacy + push + the same focus rule in `GetNetPriority`.
 - `<Scenario>`: `A` (open: 1,000,000 B/s per client, no loss) or `B` (capped, 0/1/3/5% loss).
-- Example: `2026-11-30_101500_C4_B_N16_L3_r2_server.csv`, `…_client07_arrivals.bin`, `…_server_truth.bin`.
+- Example: `2026-11-30_101500_C4_B_N16_L3_r2_server.csv`, `…_client07_arrivals.csv`, `…_server_truth.csv`.
 - `_r0_prime` files are the discarded priming run, kept for transparency and excluded from every summary.
 - Probes and checks use the label as the batch suffix: `<YYYY-MM-DD_HHMMSS>_probe_manifest.json` (Phase 2, P2-1), `<YYYY-MM-DD_HHMMSS>_f4_manifest.json` (Phase 4, F4).
 
@@ -56,3 +58,10 @@ Warm-up excluded:  20 s     Capture: 60 s (1,800 server frames)     Settle befor
 | `2026-11-21_022542_probe` (Phase 2, P2-1) | legacy + push, Replication Graph, Iris | 2 editor-binary clients | 1 each | What the launcher engine can run: Server target build attempt, editor-binary dedicated server, headless clients, memory per process. Not a measurement | results in `09`, P2-1 |
 | `2026-11-21_023102_f4` (Phase 4, F4) | legacy + push, Iris | 2 packaged clients | 1 each | Packaged headless clients against the editor-binary server: decides the client binary. Not a measurement | results in `09`, F-4 |
 | `2026-11-21_025233_foundation_fix1` + `2026-11-21_025341_f4` (Phase 4, F-5) | legacy + push, Iris | 2 packaged clients | 1 each | Re-check after the Iris sub-object-list setting: builds, re-package, smoke, F4 again. Not a measurement | results in `09`, F-5 |
+| `2026-11-21_032353_s1` + `…_032536_s1a` + `…_032648_s1b` (S1) | C1, C4 | 2 packaged clients | 1 each | Build, workload tests, package, the workload on server and clients, the workload hash. Not a measurement | results in `09`, S1 |
+| `2026-11-21_041253_s1r`; `2026-11-21_050006_s1r2` + `…_050124_s1r2a` + `…_050237_s1r2b` (S1-i) | C1, C4 | 2 packaged clients | 1 each | Re-check after the S1 review fixes; the first attempt stopped at the tests step (a quoting error in the command line). Not a measurement | results in `09`, S1-i |
+| `2026-11-21_053124_s2` + `…_053310_s2b`; `2026-11-21_065838_s2r` + `…_070023_s2rb` (S2) | C1, C4 | 8 | 1 each | The director, the CSV columns and the run script; the first job found the clients uncapped. Tool checks, not results | results in `09`, S2 |
+| `2026-11-21_083631_s3` + `…_083817_s3a` + `…_084138_s3lag` (S3) | C1, C4; C4 with `-PktLag=100` | 8 | 1 each | Validation of the correctness tools. Tool checks, not results | results in `09`, S3 |
+| `2026-11-21_093752_s4a32`, `2026-11-21_095959_s4n32` + `2026-11-21_100000_s4a32b` (S4 attempt, cancelled) | C1, C4 | 32 | 1 each | The only N = 32 runs. First: clients 17–32 refused (`MaxPlayers` = 16). Second, after the fix: all 32 joined, but the clients ran at 22–23 fps, so both runs are **invalid**. Evidence of that limit only; their server numbers are not results | `09`, re-check of 2026-12-21 |
+| `2026-11-21_110316_final` + `2026-11-21_110518_finalb` | C1, C5 | 8 | 2 each + 1 priming | Build, 8 tests, package, then **the only measured batch**: interleaved C1, C5, C5, C1; 900-frame windows | results in `09`, "Finish" |
+| `2026-12-21_132047_polish` (re-check) | — | — | 1 | Both builds, the 8 tests, package and the packaged smoke run after the `UNCLFocusSubsystem` fix. Not a measurement; no networked run | results in `09`, re-check of 2026-12-21 |

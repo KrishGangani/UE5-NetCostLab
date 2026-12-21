@@ -72,7 +72,7 @@ D:\UNREAL PORTFOLIO\P05_NetCostLab\Tools\                    ← Python: run orc
 
 **The dependency rule:** game → plugin, never the reverse. The plugin knows nothing about drones or benchmarks; it only knows "objects", "focus targets" and "views".
 
-**Naming:** module names must be unique ([research/04](Research/04_local_engine_verification.md) §0), hence `NetCostLabCore` for the plugin and `NetCostLab` for the game. Class prefix `NCL`. Public headers use 5.8's `#define UE_API <MODULE>_API … #undef UE_API` export pattern (P01 `01b` §3).
+**Naming:** module names must be unique ([research/04](Research/04_local_engine_verification.md) §0), hence `NetCostLabCore` for the plugin and `NetCostLab` for the game. Class prefix `NCL`. The plugin's two public classes are exported with the module's own macro, `NETCOSTLABCORE_API`; the game module exports nothing, because no other module links against it.
 
 ## 4. Classes
 
@@ -230,14 +230,14 @@ Cost: one array read per prioritised object per connection, plus a compare per v
 | Risk | Rule | Evidence |
 |---|---|---|
 | Subsystems run in editor worlds | `DoesSupportWorldType`: Game and PIE only; the workload subsystem also requires authority (`NM_DedicatedServer` or `NM_ListenServer`) | P01 `01b` #2 |
-| The prioritiser is used after Iris shut it down | `Deinit` clears every array and map and sets `SelfHandle` invalid; the game fetches the prioritiser by name each time it needs it (`GetPrioritizer`), never caches it across worlds | `NetObjectPrioritizer.h:171–172` ("Use this to remove references to other systems") |
+| The prioritiser is used after Iris shut it down | `Deinit` empties the focus table and the handle map. The game (`UNCLFocusSubsystem`) fetches the prioritiser by name once per world, at begin play, keeps it in a `UPROPERTY` for that world only, and drops it in its own `Deinitialize`; nothing is kept across worlds | `NetObjectPrioritizer.h:171–172` ("Use this to remove references to other systems") |
 | Iris grows its object index space at run time | All per-index arrays are sized from `CurrentMaxInternalIndex` in `Init` and grown in `OnMaxInternalNetRefIndexIncreased` (call `Super` first) | `NetObjectPrioritizer.h:110–111, 175` |
 | An internal index is reused by another object | `RemoveObject` clears `FocusIdByIndex` and the map entry; `SetFocusTarget` looks up by `FNetRefHandle`, so a stale handle finds nothing | `ReplicationPrioritization.cpp:656–680` (removal on scope exit) |
 | `AddObject` is not synchronous in some engine version | `Assign` checks the captured index and refuses to guess (counted, logged) | `01b` #7 |
 | A drone has no Iris handle yet when spawned | Assignment is retried each frame from a pending list until `GetReplicatedRefHandle` is valid | `Actor.cpp:4768` (`StartReplicatingActor` in `DispatchBeginPlay`), `ReplicationSystemUtil.h:203` (a deferred variant exists) |
 | A focus target (avatar) is destroyed | Its `FNetHandle` just stops matching any view; the game clears focus when a player leaves | `ReplicationView.h:23–25` |
 | Per-event logging allocates during the capture | Client and server recorders `Reserve` their arrays before `BenchStart`; files are written only in `Dump` | Measurement hygiene (`01` §4) |
-| Logging cost differs between configurations | Recording is the same code in every configuration; Scenario A turns client recording off entirely (`-NCLLog=0`) | `01` §6.4 |
+| Logging cost differs between configurations | Recording is the same code in every configuration and in both scenarios; there is no switch to turn it off (an earlier draft planned `-NCLLog=0` for Scenario A; it was never built, because the recorders only append to arrays reserved in advance) | `01` §6.4 |
 | `CSV_CUSTOM_STAT` per object would distort timing | All counters are plain fields published once per frame | P01 measured ~50 ns per custom stat |
 
 ## 9. One workload for every configuration
@@ -267,7 +267,6 @@ Our game code calls `MARK_PROPERTY_DIRTY_FROM_NAME` after every change in **ever
 - **Dormancy and Mass:** dormant props, and Iris for Mass once Epic ships it (not in 5.8, [research/03](Research/03_existing_solutions_gap_analysis.md) §3).
 - **A real Server target:** on a source-built engine, add `NetCostLabServer.Target.cs` back and repeat the study with a shipping-like server to get absolute numbers.
 - **Remove the synchronous-`AddObject` dependency:** ask Epic for a public "internal index for handle" accessor on prioritisers (filters already have one, protected).
-- **Legacy equivalent for comparison:** an `AActor::GetNetPriority` override with the same focus rule (a possible sixth configuration, listed as an owner decision in the Phase 4 report).
 
 ## 12. Known limits (stated, not hidden)
 
