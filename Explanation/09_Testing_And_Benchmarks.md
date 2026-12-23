@@ -302,3 +302,89 @@ python -I -u Tools\check_job.py --label polish --build --tests NetCostLab --pack
 | Networking Insights drill-downs (`03`, Phase 8) | Part of the campaign |
 | Charts, the demo video, the portfolio page (`03`, Phase 10) | Not engineering work; no new data exists to chart |
 | A fix for the N = 32 client frame rate | It changes the measurement protocol (the core split) and must be proven by N = 32 runs, which belong to the campaign |
+
+---
+
+## Stage B · Showcase media (2026-12-23; media only, no result changed)
+
+The Showcase scene, its renders and its real-time recordings (`05` Parts G and H, `08` §6), made on 2026-12-21 and 2026-12-23. **Nothing in this section is a result of the project:** no bench map, bench config, bench run or bench package was changed, and every number in the media is copied from batch `2026-11-21_110518_finalb` above. This section lists the Unreal jobs that made the media, what was checked, and what did not go as planned.
+
+**Code changed for the media.** `ANCLShowcaseView` and `ANCLShowcaseScatter` (new, game module, `05` Part G), `Tools\package.bat` (the bench package now names its map, `05` H7), `.gitignore` (the art, the generated Showcase content and `Build_Showcase\`), and the scripts in `Tools\showcase\` with the shared `fetch_assets.py`, `annotate.py`, `fiverr_kit.py` and the fonts. `NetCostLab.uproject` and `NetCostLab\Config\` are unchanged (`git diff` empty).
+
+### The Unreal jobs (machine-wide queue, `tools\ue_queue.py`)
+
+| Job | Label | Result |
+|---|---|---|
+| `20261221_221021_5b3e5b` … `20261221_225501_c2ca6a` (39 jobs) | Editor builds, art import, scene and sequence builds, 1080p previews while the scene was made | 36 ok; 3 failed at once on script errors (one import, one scene build, one sequence build) and were fixed and run again |
+| `20261223_124824_750b54` … `20261223_130251_b08b0b` | Scene and sequence rebuilds and previews: sky, sun, grade, camera positions | all ok, 20–238 s |
+| `20261223_130313_f5fff6`, `130824_5bed04`, `131150_d90b63`, `131840_9a899b`, `131629_0eda91` | 4K timing tests of S03 and the first tries of the film | four **stopped by hand**: 0.8–1.8 s per temporal sample, because the render did not fit the 8 GB of video memory (`07` B-5); `131629` **failed** at once on a typing error in `run_mrq.py` |
+| `20261223_132128_a516b5` | The film, 7 shots | ok, 1,992.6 s; **discarded**: one bush was drawn as black cards (`07` B-9) |
+| `20261223_135650_f1b279`, `135727_63d5c6`, `135753_327000` | Scene without that bush, sequences, preview | ok, 25–69 s |
+| `20261223_135921_2da4e5` | **The film, 7 shots, final** | ok, 2,110.9 s (below) |
+| `20261223_143432_cd985a` | **The 12 stills, final** | ok, 377.1 s (below) |
+| `20261223_134843_836a6e`, `144049_4cf919`, `145301_bb2028`, `145544_e1a40a` | Package `Build_Showcase` (the last one is the one recorded) | ok, 42–98 s |
+| `20261223_145248_45eede`, `145537_267f3a` | Editor builds: small parts and thinned plants out of the distance field (`05` G3, G5) | ok, 12.7 s and 7 s |
+| `20261223_144630_aefbcb` … `145740_1ec25e`, `150523_615059` (7 jobs) | Real-time probes | ok, 66–156 s (`08` §6) |
+| `20261223_145857_97083a` | First take, C5 | ok; **discarded**: the window was scaled by Windows (`07` B-10) |
+| `20261223_150232_afee6c`, `150400_feb6d7` | **Final takes**, C5 and C1 | ok, 75 s each (`08` §6) |
+| `20261223_152030_6a2daa` | Automation tests | ok, 45.6 s: 8 of 8 (below) |
+| `20261223_152115_b66e8e` | Packaged smoke of the unchanged bench `Build\` | ok, 2.6 s (below) |
+
+### Render time (the film's budget: 75 minutes)
+
+3840×2160, 30 fps, 8 temporal samples per frame (`CFG_Final8`), all in one job. A shot's time runs from the end of the shot before it (or the job's start) to its last frame; the first includes the editor's start-up.
+
+| Shot | Frames | Time | Per frame |
+|---|---|---|---|
+| S01 the plain | 180 | 287.5 s | 1.6 s |
+| S02 low over the flowers | 180 | 276.3 s | 1.5 s |
+| S03 beside a player | 180 | 288.2 s | 1.6 s |
+| S04 crate and lamp | 150 | 384.1 s | 2.6 s |
+| S05 round a player under attack | 180 | 297.7 s | 1.7 s |
+| S06 over the arena | 150 | 234.8 s | 1.6 s |
+| S08 behind a player | 180 | 342.0 s | 1.9 s |
+| **Total** | **1,200** | **2,110.6 s = 35.2 min** | |
+
+- **Inside the budget.** The discarded first render took another 33.2 minutes; the two together would still be under 75.
+- The video-memory settings that made this possible belong to the render only (`05` H6): a sample went from up to 1.8 s to about 0.16 s.
+- The film and the stills were rendered **before** the distance-field flags were added in C++ (`05` G3, G5). They were not rendered again: the flags exist for the real-time recording. How much they change the light was not compared.
+
+### The 4K stills (`CFG_Still`: 3840×2160, 16 temporal samples)
+
+Each still is a 2-frame camera cut and the second frame is kept (`07` B-11). The job took 377.1 s including the start-up. From one kept still to the next (file times, 1 s resolution):
+
+| Still | Time | Still | Time |
+|---|---|---|---|
+| 01 plain wide | about 40 s with the start-up | 07 quiver backlit | 25 s |
+| 02 carpet low | 23 s | 08 gazania drones | 26 s |
+| 03 runner chase | 39 s | 09 orbit threats | 35 s |
+| 04 runner side beam | 32 s | 10 gazania ring | 29 s |
+| 05 crate lamp | 38 s | 11 quiver west | 27 s |
+| 06 aerial oblique | 30 s | 12 runner above | 28 s |
+
+12 rendered stills plus two 1920×1080 frames of the real-time takes (13, 14; not counted as 4K stills). **Looked at:** every still, every annotated still, the before/after card and the four upload-kit images. Fixed after that look: captions on bright flowers got a stronger shade; annotated 01's numbers overlapped; stills from follow cameras showed a blend with the still before (second frame kept); still 13's caption explained the wrong lines (`07` B-13); the before/after card's status strip pointed at empty pixels.
+
+### The videos (ffprobe; checked by eye)
+
+| File | Video | Length | Size | Audio |
+|---|---|---|---|---|
+| `NetCostLab_Cinematic_4K.mp4` | H.264 High, 3840×2160, 30 fps, yuv420p | 62.70 s (1,881 frames) | 492.6 MB | AAC 48 kHz: CC0 wind and birdsong (Thimras), CC0 music (yd) |
+| `NetCostLab_Gameplay_1080p60.mp4` | H.264 High, 1920×1080, 60 fps, yuv420p | 49.50 s (2,970 frames) | 197.0 MB | AAC 48 kHz: wind and birdsong only |
+| `Fiverr\NetCostLab_Fiverr.mp4` (from the cinematic) | H.264 High, 1920×1080, 30 fps | 62.7 s | 48.0 MB | as the cinematic |
+
+- The files are large because a field of moving flowers is hard to compress at constant quality (CRF 17).
+- **No metadata:** ffprobe shows only the container brand and the codec names; no title, date, comment or machine name.
+- **blackdetect and freezedetect:** the cinematic is "black" or "frozen" only on its three cards (0–4.3 s, 20.6–26.0 s, 56.0–61.3 s: still images, as designed) and in the fade-out. The gameplay video is black only in its first 0.07 s and last 0.1 s (the fades) and never frozen.
+- **Smoothness of the gameplay video:** 32 repeated frames of 2,849 (1.12 %), longest run 1 (`08` §6). Cross-check with ffmpeg's `mpdecimate` (default thresholds): 2,931 of 2,970 frames kept, 39 dropped as near-duplicates, never two in a row.
+- **Frames looked at:** the first, middle and last 4K frame of every shot, 100 % crops of S01, S02, S03 and S05, 25 frames spread over the finished cinematic, ten over the gameplay video, and the eight pages of the PDF. Fixed after that look: the caption's shade had a visible left edge on the real-time clips.
+
+### Bench tests and the bench package after the media work
+
+- **Automation tests** (job `20261223_152030_6a2daa`, after the Showcase classes were compiled into the editor): "Found 8 automation tests based on 'NetCostLab'", 8 `Result={Success}`, 0 failures, `TEST COMPLETE. EXIT CODE: 0`.
+- **Packaged smoke of the unchanged bench package** (job `20261223_152115_b66e8e`, `Tools\smoke_game.bat packaged`): it loaded `/Engine/Maps/Templates/Template_Default` and quit cleanly ("Log file closed"); 0 `Error:` and 0 `Warning:` lines, and no mention of the Showcase.
+- **The bench package is untouched.** `Build\Windows` was fingerprinted (every file's path, size and modification time in one tree hash, plus the SHA-256 of its 7 `.exe`, `.pak`, `.utoc` and `.ucas` files) before the media work and again after the last take and after the smoke run: 60 files, the same tree hash and the same 7 key hashes each time.
+
+### What this stage does not show
+
+- No benchmark was run. SC3–SC8 stay *not measured* and H1–H4 stay open, as above.
+- The real-time takes show one client in one run per configuration. The live position errors in them agree with the bench in direction only, and are labelled illustrative.

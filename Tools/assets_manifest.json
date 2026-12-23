@@ -1,0 +1,179 @@
+{
+ "dest": "../NetCostLab/ArtSource",
+ "assets": [
+  {
+   "source": "polyhaven",
+   "id": "klippad_dawn_1",
+   "kind": "hdri",
+   "res": "8k",
+   "format": "hdr"
+  },
+  {
+   "source": "polyhaven",
+   "id": "gravelly_sand",
+   "kind": "texture",
+   "res": "4k",
+   "format": "gltf"
+  },
+  {
+   "source": "polyhaven",
+   "id": "sandy_gravel_02",
+   "kind": "texture",
+   "res": "2k",
+   "format": "gltf"
+  },
+  {
+   "source": "polyhaven",
+   "id": "flower_ursinia",
+   "kind": "model",
+   "res": "2k",
+   "format": "gltf"
+  },
+  {
+   "source": "polyhaven",
+   "id": "flower_gazania",
+   "kind": "model",
+   "res": "2k",
+   "format": "gltf"
+  },
+  {
+   "source": "polyhaven",
+   "id": "flower_heliophila",
+   "kind": "model",
+   "res": "2k",
+   "format": "gltf"
+  },
+  {
+   "source": "polyhaven",
+   "id": "leipoldtia_schultzei",
+   "kind": "model",
+   "res": "2k",
+   "format": "gltf"
+  },
+  {
+   "source": "polyhaven",
+   "id": "didelta_spinosa",
+   "kind": "model",
+   "res": "2k",
+   "format": "gltf"
+  },
+  {
+   "source": "polyhaven",
+   "id": "cheiridopsis_succulent",
+   "kind": "model",
+   "res": "2k",
+   "format": "gltf"
+  },
+  {
+   "source": "polyhaven",
+   "id": "searsia_lucida",
+   "kind": "model",
+   "res": "2k",
+   "format": "gltf"
+  },
+  {
+   "source": "polyhaven",
+   "id": "quiver_tree_01",
+   "kind": "model",
+   "res": "2k",
+   "format": "gltf"
+  },
+  {
+   "source": "polyhaven",
+   "id": "quiver_tree_02",
+   "kind": "model",
+   "res": "2k",
+   "format": "gltf"
+  },
+  {
+   "source": "polyhaven",
+   "id": "dead_quiver_trunk",
+   "kind": "model",
+   "res": "2k",
+   "format": "gltf"
+  },
+  {
+   "source": "polyhaven",
+   "id": "namaqualand_boulder_02",
+   "kind": "model",
+   "res": "2k",
+   "format": "gltf"
+  },
+  {
+   "source": "polyhaven",
+   "id": "namaqualand_boulder_03",
+   "kind": "model",
+   "res": "2k",
+   "format": "gltf"
+  },
+  {
+   "source": "polyhaven",
+   "id": "namaqualand_boulder_04",
+   "kind": "model",
+   "res": "2k",
+   "format": "gltf"
+  },
+  {
+   "source": "polyhaven",
+   "id": "namaqualand_boulder_05",
+   "kind": "model",
+   "res": "2k",
+   "format": "gltf"
+  },
+  {
+   "source": "polyhaven",
+   "id": "namaqualand_boulders_01",
+   "kind": "model",
+   "res": "2k",
+   "format": "gltf"
+  },
+  {
+   "source": "polyhaven",
+   "id": "namaqualand_rocks_01",
+   "kind": "model",
+   "res": "2k",
+   "format": "gltf"
+  },
+  {
+   "source": "polyhaven",
+   "id": "namaqualand_stones_01",
+   "kind": "model",
+   "res": "2k",
+   "format": "gltf"
+  },
+  {
+   "source": "polyhaven",
+   "id": "old_military_crate",
+   "kind": "model",
+   "res": "2k",
+   "format": "gltf"
+  },
+  {
+   "source": "url",
+   "id": "park_ambience_wind",
+   "url": "https://opengameart.org/sites/default/files/park_ambience_wind.wav",
+   "license": "CC0 1.0",
+   "page": "https://opengameart.org/content/park-ambiences",
+   "author": "Thimras",
+   "file": "park_ambience_wind.wav"
+  },
+  {
+   "source": "url",
+   "id": "park_ambience_birds",
+   "url": "https://opengameart.org/sites/default/files/park_ambience_birds.wav",
+   "license": "CC0 1.0",
+   "page": "https://opengameart.org/content/park-ambiences",
+   "author": "Thimras",
+   "file": "park_ambience_birds.wav"
+  },
+  {
+   "source": "url",
+   "id": "observing_the_star",
+   "url": "https://opengameart.org/sites/default/files/ObservingTheStar.zip",
+   "license": "CC0 1.0",
+   "page": "https://opengameart.org/content/another-space-background-track",
+   "author": "yd",
+   "file": "ObservingTheStar.zip"
+  }
+ ]
+}

@@ -365,3 +365,84 @@
 6. **Mistakes:** expecting it to change Iris runs.
 7. **Example:** `if (CVar.GetValueOnGameThread() && Avatar && Avatar->GetPlayerSlot() == State.TargetSlot) return NetPriority * Time * 4.0f;`
 8. **Here:** `ANCLDrone::GetNetPriority`.
+
+---
+
+**Sections 30–36: used only by the Showcase actors (Stage B, media only; `05` Part G).**
+
+## 30. Components created at run time: `NewObject<…>(Owner)`, `SetupAttachment`, `RegisterComponent`
+
+1. **What:** makes a component outside the constructor and adds it to the world (`ActorComponent.h:1322`).
+2. **Why:** the drones are bench actors without visible parts; the Showcase adds parts without changing their class.
+3. **How:** the owner is the *outer*, so the component dies with it. `SetupAttachment` before registering, `AttachToComponent` after. `RegisterComponent` creates the render state.
+4. **When:** parts that depend on run-time information.
+5. **When not:** parts every instance has (`CreateDefaultSubobject` in the constructor).
+6. **Mistakes:** forgetting `RegisterComponent` (nothing is drawn); keeping a raw pointer to a component of an actor that a client may destroy.
+7. **Example:** `UStaticMeshComponent* Body = NewObject<UStaticMeshComponent>(Drone); Body->SetupAttachment(Drone->GetRootComponent()); Body->RegisterComponent();`
+8. **Here:** drone body, ring and beam; the running mannequin; the scatter's instanced components.
+
+## 31. `UInstancedStaticMeshComponent`: `AddInstances`, `SetNumCustomDataFloats`, `SetCustomDataValue`
+
+1. **What:** many copies of one mesh in one component; each instance can carry a few floats the material reads (`InstancedStaticMeshComponent.h:275, 323, 327`).
+2. **Why:** 768 crates or 100,000 flowers as actors would cost memory and draw calls.
+3. **How:** `AddInstances(Transforms, bShouldReturnIndices, bWorldSpace)`. The material reads the floats with *PerInstanceCustomData*. `SetCustomDataValue(…, bMarkRenderStateDirty = false)` only changes the array; `MarkRenderStateDirty()` sends it.
+4. **When:** many identical, mostly static meshes.
+5. **When not:** things that need their own logic, collision response or replication.
+6. **Mistakes:** marking the render state dirty per instance; forgetting `SetNumCustomDataFloats`; leaving relative transforms on a component whose actor moves.
+7. **Example:** `Lamps->SetCustomDataValue(Index, 0, Level);`
+8. **Here:** crates, lamps, plants and stones.
+
+## 32. Custom primitive data: `SetCustomPrimitiveDataVector3`
+
+1. **What:** floats stored on one primitive component and read by its material (`PrimitiveComponent.h:1196`).
+2. **Why:** one shared material, a different colour per component.
+3. **How:** the material's vector parameter is marked "use custom primitive data" with an index; the component writes the value at that index.
+4. **When:** a per-object colour or level on ordinary components.
+5. **When not:** instances of an instanced mesh (31), or many parameters at once (a dynamic material instance).
+6. **Mistakes:** an index that doesn't match the material's: silently the wrong value.
+7. **Example:** `Ring->SetCustomPrimitiveDataVector3(0, FVector(Colour.R, Colour.G, Colour.B));`
+8. **Here:** cyan or orange per drone ring.
+
+## 33. `UPROPERTY(Interp)`
+
+1. **What:** marks a property that a Level Sequence may animate (`ObjectMacros.h:1136–1137`).
+2. **Why:** the follow camera's radius and angle change during a shot.
+3. **How:** a float, bool or integer track in the sequence writes the property every evaluated frame.
+4. **When:** cinematic control of a gameplay object.
+5. **When not:** values the game itself writes each tick; the two writers would fight.
+6. **Mistakes:** a section shorter than the shot: outside it the property falls back to its placed value.
+7. **Example:** `UPROPERTY(EditAnywhere, Interp, Category = "Showcase|Camera") float CamRadius = 900.f;`
+8. **Here:** the eight `Cam…` properties, keyed by `ue_build_sequences.py`.
+
+## 34. Single-node animation: `PlayAnimation`, `SetPlayRate`, `UAnimInstance::SetRootMotionMode`
+
+1. **What:** plays one clip on a skeletal mesh without an Animation Blueprint (`SkeletalMeshComponent.h:1258, 1321`; `AnimInstance.h:1066`).
+2. **Why:** the runner needs exactly one looping clip.
+3. **How:** `SetAnimationMode(AnimationSingleNode)`, then `PlayAnimation(Clip, true)`. The jog clip has root motion; `IgnoreRootMotion` extracts it and throws it away, so the actor's replicated position alone moves the mesh.
+4. **When:** props, crowds, previews.
+5. **When not:** characters that blend between states (an Animation Blueprint).
+6. **Mistakes:** leaving root motion on (the mesh runs ahead and snaps back each loop); a play rate that doesn't match the ground speed (sliding feet).
+7. **Example:** `Mesh->SetPlayRate(300.f / RunAnimSpeed);`
+8. **Here:** `DressAvatars`.
+
+## 35. `APlayerController::SetViewTarget` and `GetPlayerViewPoint`
+
+1. **What:** which actor a player looks through (`PlayerController.h:2154`), and the location and rotation that come out.
+2. **Why:** the Showcase client looks through the follow camera.
+3. **How:** the camera manager computes a view from the view target; then `ULocalPlayer::GetViewPoint` asks the controller's `GetPlayerViewPoint` and uses *its* location and rotation (`LocalPlayer.cpp:712–722`). An override of that function therefore changes the picture, not only relevancy.
+4. **When:** camera changes. On a server the view target also decides relevancy and priority.
+5. **When not:** calling it on the server for a purely visual camera: it would change what is replicated.
+6. **Mistakes:** overriding `GetPlayerViewPoint` for relevancy and forgetting that a standalone game renders from it (the view stayed at the actor's origin, `07` B-2).
+7. **Example:** `Controller->SetViewTarget(this);`
+8. **Here:** `UpdateCamera`; the server is never told.
+
+## 36. On-screen debug: `AddOnScreenDebugMessage`, `DrawDebugLine`, `DrawDebugPoint`
+
+1. **What:** text and lines drawn over the game view (`Engine.h:2197`, `DrawDebugHelpers.h:22, 24`).
+2. **Why:** the position error can be shown without building a UI.
+3. **How:** a message with a fixed key replaces the earlier one; a display time of 0 shows it for one frame. Debug lines with `LifeTime` −1 last one frame.
+4. **When:** debugging and captures.
+5. **When not:** player-facing UI. Movie Render Queue frames contain neither, and Shipping builds compile the lines out by default.
+6. **Mistakes:** key −1 in a tick (the screen fills up); persistent lines in a tick.
+7. **Example:** `DrawDebugLine(GetWorld(), Shown, Truth, Colour, false, -1.f, SDPG_World, 2.5f);`
+8. **Here:** the error lines and the four status lines of the real-time recording.

@@ -42,6 +42,8 @@
 - a short side-by-side capture of the same client view under C4 and C5;
 - a Networking Insights walkthrough of one packet.
 
+**What was made (Stage B, 2026-12-23).** The list above was the plan. What exists: charts of the N = 8 results, 4K stills, a 4K cinematic, and a real-time recording of one rendering client under **C1 and C5** (`Media/README.md`). The scaling charts, the loss distributions, the C4-against-C5 capture under a cap and the Networking Insights walkthrough need the campaign that was not run (`09`).
+
 ## G. Portfolio presentation (produced in Phase 10)
 
 1. The problem in one paragraph (`01` §1).

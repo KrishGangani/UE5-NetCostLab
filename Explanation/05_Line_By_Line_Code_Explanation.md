@@ -9,6 +9,9 @@
 | C | Phase 5, S1 (the workload) | `NetCostLab.Build.cs` (update), `NCLLog.h`, `NCLNet.h`, module `.cpp` (update), `NCLDrone`, `NCLProp`, `NCLPlayerAvatar`, `NCLPlayerController`, `NCLGameMode`, `NCLWorkloadSubsystem`, `Tests\NCLWorkloadTests.cpp`, `Config\DefaultEngine.ini` (game mode), `Tools\check_job.py`, `Tools\run_tests.bat`, `Tools\probe_net.py`, `Tools\netlab_env.py`, `Tools\foundation_job.py` (updates) |
 | D | Phase 5, S2 (director, telemetry, run script) | `NCLGameState`, `NCLBenchSubsystem`, `NCLGameMode` and `NCLWorkloadSubsystem` (updates), `NetCostLab.Build.cs` (`Json`), `Tools\run_bench.py`, `Tools\csv_stats.py`, `Tools\check_job.py` (`--bench`) |
 | E | Phase 5, S3 (correctness measurement) | `NCLHistogram.h`, `NCLGameState` (run info), `NCLBenchSubsystem` (truth log, client error and age, arrivals, state dumps), `NCLDrone` (RepNotify, CRC), `NCLProp` (index, CRC), `NCLWorkloadSubsystem` (`LoopAgeSeconds`, accessors), `Tests\NCLBenchTests.cpp`, `Tools\divergence.py`, `Tools\run_bench.py` (correctness block) |
+| F | Phase 5, S5–S7 (C6, the prioritiser, C5) | `NCLDrone` (update), the plugin's `NCLGameplayPrioritizer`, `NCLFocusSubsystem` |
+| G | Stage B, media only (2026-12) | `NCLShowcaseView.h/.cpp`, `NCLShowcaseScatter.h/.cpp` |
+| H | Stage B, media only (2026-12) | `Tools\fetch_assets.py`, `annotate.py`, `fiverr_kit.py`, `Tools\showcase\*`, `Tools\package.bat` (one line) |
 
 ---
 
@@ -563,3 +566,197 @@ Owner direction (2026-11-21): finish the core in its smallest working form; no b
 | `OnDroneStateChanged` → `UpdateFocus` | The same drone event the director uses: on every state change, the drone's focus becomes the net handle (`FReplicationSystemUtil::GetNetHandle`) of the avatar in its target slot, or none |
 | Director columns | `NetCostLab/GameplayFocusBoosts` per frame; `c5_assigned`, `c5_pending`, `c5_assign_failures` in `_server.json` |
 | `NetCostLab.Build.cs` | Private dependency on `NetCostLabCore`, and `SetupIrisSupport(Target)` |
+
+---
+
+## Part G · The Showcase actors (`NCLShowcaseView.h/.cpp`, `NCLShowcaseScatter.h/.cpp`; Stage B, media only)
+
+**What they are for.** The bench actors have no visible parts: a drone is a moving point with replicated state. Two actors, placed only in the git-ignored Showcase map, make that state visible. **They are media only:** no bench run, test or measurement loads a map that contains them, they replicate nothing, and they change nothing the workload, the replication systems or the director do. They live in the game module because they read its classes; a separate module would only add a dependency for two files.
+
+### G1. `NCLShowcaseView.h`: the declaration
+
+| Lines | What it does, and why |
+|---|---|
+| `#include "NCLWorkloadSubsystem.h"` and forward declarations for everything else | The header needs the complete type `UNCLWorkloadSubsystem::FLoop` (a `TArray` of them is a member). Every other class is used only through pointers, so a forward declaration is enough and keeps the header cheap to include |
+| `UCLASS() class ANCLShowcaseView : public AActor` | An actor, because the scene script has to place it in a map and set its meshes and materials there. *Alternative:* a world subsystem; it would exist in every world, the bench's too, and could not hold per-map asset references |
+| `static FString MakePlanJson(…)`, `UFUNCTION(BlueprintCallable)` | The seeded plan (drone loops, avatar loops, prop positions) as text. `UFUNCTION` is what lets editor Python call it (`unreal.NCLShowcaseView.make_plan_json`). The scene script keeps bushes and boulders off the drones' and players' paths with it. **Same C++ function as the bench** (`UNCLWorkloadSubsystem::MakePlan`), so the plan cannot drift from the workload; a Python copy of the maths could |
+| `struct FDroneLook { TWeakObjectPtr Ring, Beam; int8 Class = -1; }` | The local dressing of one drone. **Weak** pointers: the components belong to the drone, and a client destroys the drone when it stops being relevant. A strong pointer would keep dead components alive; a raw one would dangle. `Class` −1 means "colour not set yet", so the first frame always writes it |
+| `struct FErrorSample { double Time; float ErrorCm; bool bThreat; }` | One "shown against true" distance, for the live medians |
+| `UPROPERTY(EditAnywhere, Category = "Showcase\|…")` meshes, materials, scales, colours | Set by the scene script through reflection (`set_editor_property`) and saved in the map. `TObjectPtr` + `UPROPERTY`: serialised, and seen by the garbage collector. The `\|` makes sub-categories in the Details panel |
+| `BeamMaxDistanceClient = 15000`, `BeamMaxDistanceStandalone = 3500` | A client holds drones up to 150 m away, all shown. In a render of the server's view every attack on every player is drawn, so a shorter reach keeps the picture readable |
+| `RunAnimSpeed = 600`, `RunnerOffsetZ = -180` | The jog clip is authored at 600 cm/s (measured by the scene script from the root bone: 1,060.6 cm in 1.767 s) and the avatar moves at 300 cm/s, so the clip plays at half rate and the feet don't slide. The avatar actor sits at eye height, 180 cm; the mannequin's origin is at its feet |
+| `UPROPERTY(EditAnywhere, Interp, …) CamRadius, CamHeight, CamSpeed, CamStart, CamFOV, CamFocusHeight, bCamRelative, CamSlot` | The follow camera. `Interp` lets a Level Sequence key a property (`ObjectMacros.h:1137`). Without it a tracking shot could not change radius or angle over time |
+| `TMap<TWeakObjectPtr<ANCLDrone>, FDroneLook> DroneLooks` (not a `UPROPERTY`) | Weak keys and values hold nothing alive, so the collector doesn't need to know about them. Dead keys are removed each tick |
+| `PropCrcs`, `PropFlashTimes`, `LampLevels` | Per prop index: the last replicated state seen (0 = not held), when it last changed, and the lamp level on screen. The last one avoids writing 768 instance values every frame |
+
+### G2. `NCLShowcaseView.cpp`: constructor, `BeginPlay`, `Tick`
+
+| Lines | What it does, and why |
+|---|---|
+| `namespace NCLShowcase` constants | `AvatarSpeed` 300 copies the workload's value; the error window is 2 s and the medians are recomputed four times a second, so the numbers on screen can be read |
+| `Median(TArray<float>& Values)` | Sorts and takes the middle. Fine for a few thousand values four times a second; in a per-frame path a histogram would be right (the bench client has one, `NCLHistogram.h`) |
+| `PrimaryActorTick.TickGroup = TG_PostUpdateWork` | The dressing must be placed after this frame's actors have moved and this frame's replication has been applied. In an earlier group the beams would lag one frame behind the drones |
+| `CreateDefaultSubobject` for root, camera, crates, lamps | Default sub-objects exist in the class default object, so the map saves their settings |
+| `SetUsingAbsoluteLocation/Rotation/Scale(true)` on the two instanced components | The whole actor moves with the camera (G4). Absolute transforms leave the 768 crates where they are. Without these lines every crate would fly along with the camera |
+| `bReplicates = false` | Purely local. A replicated view would change the very traffic the bench measures |
+| `bActive = NetMode != NM_DedicatedServer` and `SetActorTickEnabled(false)` | A dedicated server renders nothing, so the actor switches itself off there |
+| `FParse::Param` / `FParse::Value` | Command-line switches, so one packaged build serves every take. All are listed in the header's comment |
+| `bTakeView = NetMode == NM_Client \|\| …FollowCam` | On a client the camera becomes the view target. In a Movie Render Queue render the sequence's camera cut decides instead |
+| Prop set-up: `MakePlan(Settings)`, crate and lamp transforms, `AddInstances(…, bWorldSpace = true)` | 768 crates in one draw call per mesh section. The yaw comes from `FRandomStream(Index * 7919 + 13)`: every machine and every run turns crate N the same way, without storing or sending it |
+| `Tick`: `PrepareTruth`, `AddStandIns`, `DressDrones`, `DressAvatars`, `UpdateProps`, `UpdateCamera`, `UpdateTruthAndHud` | One responsibility per function. Avatars before props and camera, because the camera looks the avatar up in `Runners` |
+
+### G3. Drones, avatars, props
+
+| Lines | What it does, and why |
+|---|---|
+| `AddStandIns()` → `Workload->AddPlayer(Controller)` seven times | A Movie Render Queue render is a standalone game with one player. The bench has eight, and its drones pick their targets among the joined players. The stand-ins join through the workload's own function, so their loops and the attack spread are the bench's. Nobody is connected and nothing is sent |
+| `TActorIterator<ANCLDrone>` once per tick | 256 actors; an iterator needs no registration and also finds the ones a client has just received |
+| `NewObject<UStaticMeshComponent>(Drone)` + `SetupAttachment` + `RegisterComponent` | Components created at run time, with the drone as owner: they move with it and die with it. `RegisterComponent` puts them in the scene; without it nothing is drawn |
+| `bAffectDistanceFieldLighting = false` on Body, Ring and Beam | Lumen traces a *global distance field* of the scene, and the renderer rebuilds the parts of it where something moved. 256 moving drones made it rebuild every frame. The parts are too small to matter for bounce light, so they are left out (cost in `08` §6). Without the lines the picture may gain a faint bounce of light from the drones, and the GPU pays for it every frame |
+| `const bool bThreat = bStandalone ? TargetSlot >= 0 : TargetSlot == OwnSlot` | The bench's own class split: a drone is a "threat" to a player when its replicated `TargetSlot` is that player's slot. In the server's view an attack on anyone counts |
+| `SetCustomPrimitiveDataVector3(0, Colour)` only when the class changed | Custom primitive data gives each ring its own colour with **one** material (`PrimitiveComponent.h:1196`). A dynamic material instance per drone would be 256 extra objects |
+| Beam: `FRotationMatrix::MakeFromZ(Span)`, scale Z = length / 100 | The mesh is a 100 cm cylinder along Z. Rotated so Z points along the span and stretched to its length, it runs from the drone to the player's chest |
+| The clean-up loops with `RemoveCurrent()` | Entries whose weak key died are dropped. `RemoveCurrent` is the only safe way to delete from a `TMap` while iterating |
+| `DressAvatars`: `PlayAnimation(RunAnim, true)`, `SetRootMotionMode(IgnoreRootMotion)`, `SetPlayRate(300 / RunAnimSpeed)` | The jog clip carries root motion. If it were applied, the mesh would run away from the replicated position and snap back every loop |
+| `UpdateProps`: `TBitArray<> Held`, compare `GetStateCrc()` with the last one | A changed CRC of a prop this machine already held means one of its replicated changes arrived: the lamp flashes. A prop that has just become relevant is a first state, not a change, so its CRC is reset to 0 while it isn't held |
+| `SetCustomDataValue(Index, 0, Level)` + one `MarkRenderStateDirty()` | Per-instance custom data drives the lamp's glow. The render state is marked once after all changes, not once per lamp |
+
+### G4. Truth, camera, status lines
+
+| Lines | What it does, and why |
+|---|---|
+| `PrepareTruth()` | The bench client's own method (`05` E1): rebuild the seeded plan from the replicated run info and check its hash. A mismatch shows no truth at all rather than a wrong one |
+| `ServerTimeNow()` = anchor world time + (clock now − clock at the anchor) | All processes run on one PC and share its clock (`06` §26) |
+| `UpdateCamera`: focus on the **true** position when it is known | Replicated positions arrive 30 times a second, so a camera tied to the shown avatar would shake at 30 Hz |
+| `SetActorLocationAndRotation(Eye, …)`: the **actor** moves, not only its camera component | **Found while making the first film shot:** with authority (a standalone game), `ANCLPlayerController::GetPlayerViewPoint` answers from the view target *actor's* transform (`NCLPlayerController.cpp:27–39`; the bench needs that on the server for relevancy), and `ULocalPlayer::GetViewPoint` overwrites the camera manager's view with that answer (`LocalPlayer.cpp:716`). With only the component moved, the picture stayed at the actor's origin |
+| `Controller->SetViewTarget(this)` only on this machine | The server keeps the avatar as the player's view target, so relevancy and priority are exactly the bench's |
+| `DrawDebugLine(Shown, Truth)`, `DrawDebugPoint(Truth)` | The error made visible: where this client shows the drone against where the server has it now. Orange for drones attacking this player, pale blue for the rest |
+| `AddOnScreenDebugMessage(Key, 0.f, …)` four times, lines written last to first | A fixed key replaces the line instead of adding one; 0 s means "this frame". New messages go on top, so the last call is the top line. One line says that the values are illustrative and that the results are the bench's |
+
+**Weaknesses.**
+- Two `TActorIterator` loops over the drones run every tick (dressing and error lines). They could be one.
+- `ErrorSamples.RemoveAll` scans up to about 30,000 samples per frame at 60 fps. That is fine for a recording, wrong for a game.
+- The clock method works only while all processes share one PC.
+
+### G5. `NCLShowcaseScatter.h/.cpp`
+
+| Lines | What it does, and why |
+|---|---|
+| `USTRUCT FNCLScatterSet { Mesh; TArray<FTransform> Instances; bCastShadow }` | One mesh and all its places. The scene script fills an array of these; `BlueprintReadWrite` makes the fields reachable from Python |
+| `BeginPlay`: one `UInstancedStaticMeshComponent` per set, `AddInstances(Kept, false, true)` | Several hundred thousand plants and stones as a few dozen components instead of as many actors: the map stays small and the renderer gets one entry per mesh |
+| `GetNetMode() == NM_DedicatedServer` → return | The server doesn't need plants |
+| `-NCLScatterKeep=F` with a hash of the instance index | Draws only that share of every set, for the real-time recording. A hash of the index, not a random number, so the same value always draws the same plants |
+| `bAffectDistanceFieldLighting = Keep >= 1.0f` | A thinned set is a real-time recording. As the camera moves, the global distance field has to take in new ground, and with every plant in it that cost about 5 ms of GPU time a frame (`08` §6). The ground and the hills still carry the bounce light. A full set (the film, the stills) keeps its plants in the field |
+| `PrimaryActorTick.bCanEverTick = false` | Nothing moves |
+
+*Alternatives not chosen:* the foliage system (its data is made by an editor tool, hard to rebuild from a script) and PCG (a project dependency for a one-off scene).
+
+---
+
+## Part H · The Showcase media pipeline (`Tools\fetch_assets.py`, `Tools\annotate.py`, `Tools\fiverr_kit.py`, `Tools\showcase\*`; Stage B)
+
+**Media only.** Nothing here produces or changes a result. The plugin, the workload, the bench map (`/Engine/Maps/Templates/Template_Default`), the bench configuration and the bench package (`Build\`) are untouched, and every number in the media is copied from one bench batch, `2026-11-21_110518_finalb` (`09`). The pipeline exists so the pictures and videos can be rebuilt from git: the art is downloaded and checked against pinned hashes; the map, materials, cameras and presets are written by scripts. The art (`NetCostLab\ArtSource\`), the generated content (`NetCostLab\Content\Showcase\`, `Content\Characters\`) and the Showcase package (`Build_Showcase\`) are git-ignored. Copied from *UE5-GCBudget* and adapted; nothing refers to another project's folder.
+
+`fetch_assets.py` → `copy_mannequins.py` → `ue_import_assets.py` → `make_bloom_map.py` → `ue_build_scene.py` → `ue_build_sequences.py` → `render_shots.py` (`run_mrq.py`) → `package_showcase.bat` → `capture_gameplay.py` → `make_videos.py` (`cards`, `retime`, `gameplay`, `cinematic`) → `make_stills.py` (`raw`, `debug`, `compare`, `cover`, `annotated`) → `fiverr_kit.py`
+
+**Decisions recorded here**
+- **Theme: "Namaqualand Dawn".** An open plain in the South African Karoo in the spring bloom, quiver trees and granite boulders round its edge. The workload needs a flat 200 m arena with drones at 2–4 m, and replication is about distance: an open plain shows near and far at once.
+- **The bench's own workload runs underneath,** unchanged: 256 drones on their seeded loops, 768 props, 8 players. Colour carries the engineering: a cyan ring is a drone that is just flying, an orange ring and beam a drone that is attacking a player.
+- **The film shows the server's view, the recording a client's.** Movie Render Queue runs a standalone game, where nothing is replicated. The live part is a real dedicated server with eight real clients.
+- **The bench path is not touched.** Lumen, distance fields and editor plugins are switched on per process or per cook, never in the project's config.
+
+### H1. `Tools\fetch_assets.py`, `assets_manifest.json`, `assets_lock.json`, `CREDITS.md`
+
+The portfolio's shared fetch tool, unchanged. The manifest lists 24 CC0 assets: one HDRI, 20 Poly Haven models and texture sets, and three audio files from OpenGameArt, whose pages were read before they were added. The lock pins size and SHA-256 of every file. Two cliff scans were fetched for early versions and removed again from the manifest, the lock and the credits: against the photographed mountains they looked pasted on (`07`).
+
+### H2. `copy_mannequins.py`, `ue_python.bat`, `ue_import_assets.py`
+
+| Part | Why |
+|---|---|
+| `copy_mannequins.py` copies Epic's mannequin from the engine's template folder to the same package path (`/Game/Characters/Mannequins`) | Assets refer to each other by path, so the same path keeps every reference valid. The mannequin is Epic content, the one exception to CC0 (`CREDITS.md`) |
+| `ue_python.bat`: a commandlet with `-EnablePlugins=…` for this process only (`PluginManager.cpp:1546`); CRLF line endings | An enabled Movie Render Queue plugin in the `.uproject` would make every bench cook try to cook its editor-only widgets |
+| `ue_import_assets.py`: packs (flowers, bushes, stones) import each variant as its own mesh; single objects combine | The scatter needs the variants one by one |
+| `masked_copy()`: a copy of a glTF with `alphaMode` `BLEND` changed to `MASK` | Nanite cannot draw translucent materials, and translucent leaves sort badly. The download itself stays untouched, because its hash is pinned |
+| `Saved/showcase_import_report.json` | Every mesh with its bounds: the scene script stands each object on the ground from them |
+
+### H3. `bloom_field.py`, `make_bloom_map.py`: one flower field, used twice
+
+A real carpet has hundreds of flower heads per square metre, far more than can be instanced over 320 × 320 m. So near flowers are meshes and the carpet is paint. Both must agree, or the painted patches would lie beside the real flowers.
+
+| Part | Why |
+|---|---|
+| `hash01`, `value_noise`, `density`, `species_of` in `bloom_field.py` | A deterministic field from integer hashing only: no `random`, no Python `hash()` (which changes between runs for strings). The editor's Python (no numpy) and ordinary Python get the same values |
+| `make_bloom_map.py`: the same formulas on numpy arrays, 4096² texels, alpha = "a flower is here" | One texel is 7.8 cm, about one flower head. From afar the texture's mips blend the dots into a tint, which is what a real field does |
+| The `assert` on three points | Fails if the numpy version and the scalar version ever differ |
+
+### H4. `ue_build_scene.py`: the map
+
+Deletes and rebuilds every material and the map on each run, so the scene is defined by this file.
+
+| Part | Why |
+|---|---|
+| `make_ground`: two scanned textures blended by a large-scale mask, then the bloom map on top by world position; specular 0.1, roughness ≥ 0.9 | Neither texture's repeat shows. **The specular was lowered after the previews:** with the default 0.5 dry sand glared white against the low sun |
+| `make_ring`, `make_lamp`, `make_beam` | Emissive materials driven by custom primitive data, per-instance custom data and a constant. **The glow was lowered and the threat colour deepened** (`THREAT_COLOR`): brighter values are pushed to yellow and white by the tone mapper, and then the colours no longer say what they mean |
+| `class Plan` (from `MakePlanJson`), `near_prop`, `near_avatar_path`, `MAX_ARENA_HEIGHT` 130 cm | No flower on a crate, no bush on a player's path, nothing in the arena as tall as the lowest drone |
+| `scatter_sets`: 10 flower candidates per m², kept by the field's density; far scrub out to 3 km | The far plants stop the plain from looking like a salt pan in front of the photographed mountains |
+| `edge_dressing`: 78 quiver trees, 160 bushes, 160 boulders, outside the arena except for low boulders | The drones never fly there |
+| `runner_speed` | Measures the jog clip's ground speed from its root bone (G1) |
+| Lighting: HDRI dome at 1.6, sun 26 lux at 22° elevation, height fog, `white_temp` 6900, saturation 1.08, contrast 1.06 | Chosen by looking at previews. The first version left the sky dull and the shadows black |
+
+### H5. `shots.json`, `ue_build_sequences.py`
+
+| Part | Why |
+|---|---|
+| Fixed cameras and `"follow"` cameras | A follow shot cuts to the `ANCLShowcaseView` actor and keys its `Interp` properties. A keyed camera could not follow a player whose loop runs in world time |
+| Stills: 2 frames per camera, one camera cut each; the first frame is kept. The transform section spans both frames | Movie Render Queue warms up before every cut. With a one-frame section the second frame fell back to the map's origin |
+| `soft_game_mode_override = NCLGameMode` (`MoviePipelineGameOverrideSetting.h:83`) | Movie Render Queue's default game mode gives the player no workload slot, so there would be no avatars and no attacks |
+| `texture_streaming = NONE` ("don't override") | The setting's default turns streaming off and loads every texture in full. At 4K this scene then needed more than the GPU's 8 GB, and one sample took 1.45 s (`07`) |
+| Presets: 2, 4, 8 or 16 temporal samples at 4K, previews at 1080p | The film uses 8 samples for every shot (affordable once the render fitted the video memory, H6); stills use 16 (`09`) |
+
+### H6. `run_mrq.py`, `render_shots.py`
+
+| Part | Why |
+|---|---|
+| `-NCLShowcaseStandIns=7` | Eight players, as on the bench (G3) |
+| `MEMORY_CVARS`: `-dpcvars=` with `r.Streaming.PoolSize=1800`, `r.Shadow.Virtual.MaxPhysicalPages=4096`, `r.VolumetricFog.GridPixelSize=16`, `r.VolumetricFog.GridSizeZ=64`, `r.TSR.History.ScreenPercentage=100` | Keeps the render inside the video memory. The first two cap the texture pool and the virtual shadow map pages. The other three undo what the Cinematic level asks for at 4K: a volumetric fog grid with 4-pixel cells and 128 slices, and a TSR history at twice the output size (`BaseScalability.ini:89–100, 290–291`). The fog values are the engine's High level; this morning haze is smooth, so the coarser grid doesn't show. Device-profile priority, so the Cinematic level can't raise the values again. Together: one temporal sample went from 1.8 s to about 0.16 s in the first shot (`09`) |
+| One engine start per shot; old frames deleted first; no frame written = exit 3 | A failed render can't pass off yesterday's frames as today's |
+
+### H7. `package_showcase.bat`, `Tools\package.bat`
+
+`package_showcase.bat` builds a second package in `Build_Showcase\` with only the Showcase map and with distance fields for that cook only. `Tools\package.bat` got one switch, `-MapsToCook=/Engine/Maps/Templates/Template_Default` (`ProjectParams.cs:1193`): without a named map the cooker cooks every map under `Content\`, so on a machine with the Showcase content a new bench package would carry it too. **The existing bench `Build\` was not rebuilt**; its file list and hashes were compared before and after (`09`, Stage B).
+
+### H8. `capture_gameplay.py`
+
+| Part | Why |
+|---|---|
+| Imports `run_bench.CONFIGS`, `run_bench.network_args`, `netlab_env.launch_pinned` | The server's switches for C1 and C5 are the bench's own data, not a copy that could drift |
+| Server on the performance cores, 7 headless clients on the efficiency cores, the rendering client on the performance cores | The bench's split; the eighth client also has to render |
+| Waits for "NCL showcase: truth ready" in the client's log, then `--wait` seconds | The recording starts after the join, the shader work and the first exposure of the scene |
+| `-NCLCaptureFrames=108000` | The director's window (an hour) never closes during a take, so the changes never freeze |
+| `-NCLScatterKeep=<keep>` and `-dpcvars=<cvars>` on the rendering client only | The render cost of the recording is lowered for one process, without touching a config file. The values and their probes are in `08` §6 |
+| `bAllowHighDPIInGameMode=True` **and** `bAllowHighDpiWhenUnattended=True` | A packaged game is not DPI aware by default. The bench's common arguments hold `-unattended`, and the engine then skips DPI awareness unless the second key is set (`WindowsPlatformApplicationMisc.cpp`, `SetHighDPIMode`) (`07` B-10) |
+| `record` refuses a client area that is not exactly 1920×1080 at the screen's corner | A scaled or clipped window fails the job instead of giving a wrong recording |
+| `-ExecCmds=stat unitgraph` | The frame, game, draw and GPU times and their graph are part of the recorded picture, so a viewer can see what the client's frame cost |
+| `gfxcapture` of the window, every presented frame with its time stamp | Windows Graphics Capture follows the window. The frame rate is fixed later, in `retime` |
+| `finally:` kills every process it started, by id | A crashed take must not leave eight clients running |
+
+### H9. `make_videos.py`, `measure_repeats.py`, `make_stills.py`, `make_charts.py`, `annotations.json`, `fiverr_kit.json`
+
+| Part | Why |
+|---|---|
+| `bench_card`: both runs of C1 and C5, four rows, no bars | Two runs each, and two things differ between C1 and C5. The card says so, and the fourth row shows the metric that got **worse** |
+| `retime`: every captured frame goes to the 1/60 s slot of its arrival | The desktop runs at 165 Hz, so a fixed 60 Hz sampling would repeat and drop frames the game delivered on time |
+| `CUT` and the 60–68 s check | The script refuses to encode a film of the wrong length |
+| `repeats`: under 2 % repeated frames and no run of 3, or the script fails | The smoothness rule is checked by the tool, not by eye |
+| `caption(…, left=…)` with a smoothstep ramp | On the real-time clips the caption starts to the right of the engine's graph, and its dark gradient fades in without an edge |
+| `make_stills.py raw` keeps the **second** frame of each still | A follow camera takes its new settings during the first frame, so that frame blends the previous still into this one (`07` B-11) |
+| `make_stills.py cover` | The cover is a 4:3 part of a film frame (`COVER`): the film has the better angle of a player with two attackers |
+| `annotate.py`: optional `"shade": [height, strength]` | The flowers are bright and busy; the default gradient left the captions hard to read |
+| `make_stills.py compare` | The before/after card: the two takes side by side, a 1:1 part of each and two of the status lines of the same frames |
+| `make_charts.py`: reads the batch manifest, draws `Media\cost_c1_c5.png`, `staleness_c1_c5.png` and `architecture.png` | No number is typed into the script, and it stops unless it finds exactly two valid runs of C1 and of C5. Bars start at zero, and every run is its own bar: two runs are too few for an average with error bars |
+| Every image is re-saved by Pillow; every video is written with `-map_metadata -1` | No tool or machine metadata in the files |
+
+**Weaknesses of the pipeline.**
+- The recording thins the plants and lowers render quality for its own process, so it looks plainer than the film.
+- The live takes are single runs on a PC that also renders and records. Their numbers are illustrative by design.
+- The scripts have no automated tests; their evidence is their output (`09`, Stage B).

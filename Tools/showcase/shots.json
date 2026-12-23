@@ -1,0 +1,411 @@
+{
+ "fps": 30,
+ "stills": [
+  {
+   "name": "Main",
+   "args": [],
+   "cams": [
+    {
+     "name": "P01_plain_wide",
+     "loc": [
+      -3000,
+      -4500,
+      320
+     ],
+     "look": [
+      -4300,
+      2500,
+      170
+     ],
+     "focal": 24,
+     "fstop": 8,
+     "focus": 4000
+    },
+    {
+     "name": "P02_carpet_low",
+     "loc": [
+      1200,
+      -2000,
+      45
+     ],
+     "look": [
+      3500,
+      -1000,
+      220
+     ],
+     "focal": 28,
+     "fstop": 4,
+     "focus": 1200
+    },
+    {
+     "name": "P03_runner_chase",
+     "follow": {
+      "CamSlot": 0,
+      "CamRadius": 520,
+      "CamHeight": 110,
+      "CamStart": 160,
+      "CamFOV": 52,
+      "CamFocusHeight": -50,
+      "bCamRelative": true
+     }
+    },
+    {
+     "name": "P04_runner_side_beam",
+     "follow": {
+      "CamSlot": 6,
+      "CamRadius": 500,
+      "CamHeight": 40,
+      "CamStart": 230,
+      "CamFOV": 55,
+      "CamFocusHeight": -40
+     }
+    },
+    {
+     "name": "P05_crate_lamp",
+     "loc": [
+      1190,
+      370,
+      130
+     ],
+     "look": [
+      943,
+      216,
+      30
+     ],
+     "focal": 45,
+     "fstop": 2.8,
+     "focus": 300
+    },
+    {
+     "name": "P06_aerial_oblique",
+     "loc": [
+      8500,
+      900,
+      520
+     ],
+     "look": [
+      7600,
+      4600,
+      100
+     ],
+     "focal": 30,
+     "fstop": 8,
+     "focus": 8000
+    },
+    {
+     "name": "P07_quiver_backlit",
+     "loc": [
+      13000,
+      1400,
+      180
+     ],
+     "look": [
+      6000,
+      -1500,
+      320
+     ],
+     "focal": 32,
+     "fstop": 5.6,
+     "focus": 1300
+    },
+    {
+     "name": "P08_gazania_drones",
+     "loc": [
+      -3500,
+      -1800,
+      90
+     ],
+     "look": [
+      -1000,
+      -800,
+      300
+     ],
+     "focal": 35,
+     "fstop": 4,
+     "focus": 1500
+    },
+    {
+     "name": "P09_orbit_threats",
+     "follow": {
+      "CamSlot": 3,
+      "CamRadius": 900,
+      "CamHeight": 320,
+      "CamStart": 60,
+      "CamFOV": 58,
+      "CamFocusHeight": -30
+     }
+    },
+    {
+     "name": "P10_gazania_ring",
+     "loc": [
+      -4500,
+      -7300,
+      65
+     ],
+     "look": [
+      -5600,
+      -4600,
+      200
+     ],
+     "focal": 35,
+     "fstop": 4,
+     "focus": 1200
+    },
+    {
+     "name": "P11_quiver_west",
+     "loc": [
+      -12200,
+      -2600,
+      170
+     ],
+     "look": [
+      -4000,
+      0,
+      250
+     ],
+     "focal": 28,
+     "fstop": 5.6,
+     "focus": 1000
+    },
+    {
+     "name": "P12_runner_above",
+     "follow": {
+      "CamSlot": 1,
+      "CamRadius": 520,
+      "CamHeight": 560,
+      "CamStart": 110,
+      "CamFOV": 55,
+      "CamFocusHeight": -60
+     }
+    }
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "name": "S01_establish",
+   "seconds": 6,
+   "preset": "CFG_Final8",
+   "focal": 24,
+   "fstop": 8,
+   "focus": 3000,
+   "keys": [
+    {
+     "t": 0,
+     "loc": [
+      -4500,
+      -7300,
+      70
+     ],
+     "look": [
+      -5600,
+      -4600,
+      230
+     ]
+    },
+    {
+     "t": 6,
+     "loc": [
+      -4250,
+      -7900,
+      720
+     ],
+     "look": [
+      -5300,
+      -3000,
+      120
+     ]
+    }
+   ]
+  },
+  {
+   "name": "S02_carpet_dolly",
+   "seconds": 6,
+   "preset": "CFG_Final8",
+   "focal": 28,
+   "fstop": 4,
+   "focus": 1200,
+   "keys": [
+    {
+     "t": 0,
+     "loc": [
+      1200,
+      -2400,
+      50
+     ],
+     "look": [
+      3500,
+      -1000,
+      220
+     ]
+    },
+    {
+     "t": 6,
+     "loc": [
+      1900,
+      -1600,
+      60
+     ],
+     "look": [
+      3700,
+      -600,
+      220
+     ]
+    }
+   ]
+  },
+  {
+   "name": "S03_runner_track",
+   "seconds": 6,
+   "preset": "CFG_Final8",
+   "follow": [
+    {
+     "t": 0,
+     "CamSlot": 6,
+     "CamRadius": 540,
+     "CamHeight": 30,
+     "CamStart": 100,
+     "CamFOV": 50,
+     "CamFocusHeight": -75,
+     "bCamRelative": true
+    },
+    {
+     "t": 6,
+     "CamSlot": 6,
+     "CamRadius": 510,
+     "CamHeight": 40,
+     "CamStart": 70,
+     "CamFOV": 50,
+     "CamFocusHeight": -75,
+     "bCamRelative": true
+    }
+   ]
+  },
+  {
+   "name": "S04_crate_lamp",
+   "seconds": 5,
+   "preset": "CFG_Final8",
+   "focal": 45,
+   "fstop": 2.8,
+   "focus": 320,
+   "keys": [
+    {
+     "t": 0,
+     "loc": [
+      1290,
+      420,
+      150
+     ],
+     "look": [
+      943,
+      216,
+      30
+     ]
+    },
+    {
+     "t": 5,
+     "loc": [
+      1190,
+      370,
+      120
+     ],
+     "look": [
+      943,
+      216,
+      30
+     ]
+    }
+   ]
+  },
+  {
+   "name": "S05_orbit_threats",
+   "seconds": 6,
+   "preset": "CFG_Final8",
+   "follow": [
+    {
+     "t": 0,
+     "CamSlot": 3,
+     "CamRadius": 900,
+     "CamHeight": 320,
+     "CamStart": 40,
+     "CamSpeed": 0,
+     "CamFOV": 58,
+     "CamFocusHeight": -30
+    },
+    {
+     "t": 6,
+     "CamSlot": 3,
+     "CamRadius": 850,
+     "CamHeight": 300,
+     "CamStart": 95,
+     "CamSpeed": 0,
+     "CamFOV": 58,
+     "CamFocusHeight": -30
+    }
+   ]
+  },
+  {
+   "name": "S06_aerial",
+   "seconds": 5,
+   "preset": "CFG_Final8",
+   "focal": 28,
+   "fstop": 8,
+   "focus": 4500,
+   "keys": [
+    {
+     "t": 0,
+     "loc": [
+      9300,
+      500,
+      430
+     ],
+     "look": [
+      7900,
+      4600,
+      60
+     ]
+    },
+    {
+     "t": 5,
+     "loc": [
+      7700,
+      200,
+      640
+     ],
+     "look": [
+      6900,
+      4600,
+      60
+     ]
+    }
+   ]
+  },
+  {
+   "name": "S08_chase",
+   "seconds": 6,
+   "preset": "CFG_Final8",
+   "follow": [
+    {
+     "t": 0,
+     "CamSlot": 0,
+     "CamRadius": 560,
+     "CamHeight": 120,
+     "CamStart": 165,
+     "CamFOV": 52,
+     "CamFocusHeight": -50,
+     "bCamRelative": true
+    },
+    {
+     "t": 6,
+     "CamSlot": 0,
+     "CamRadius": 480,
+     "CamHeight": 100,
+     "CamStart": 190,
+     "CamFOV": 52,
+     "CamFocusHeight": -50,
+     "bCamRelative": true
+    }
+   ]
+  }
+ ]
+}

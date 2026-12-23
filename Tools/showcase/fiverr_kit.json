@@ -1,0 +1,18 @@
+{
+ "project": "NetCostLab",
+ "accent": "#FF8038",
+ "out_dir": "../../Portfolio/Fiverr",
+ "images": [
+  {"input": "../../_wip/cover_source.png", "name": "01_cover", "focus": [0.5, 0.5],
+   "kicker": "Unreal Engine 5 · C++ · Multiplayer",
+   "title": "NetCostLab",
+   "subtitle": "Replication cost, and whose updates arrive first",
+   "metrics": [{"value": "3.90 / 3.99 → 0.90 / 0.85 ms", "label": "server net tick, two runs (mostly Iris)"},
+               {"value": "0", "label": "final-state mismatches"}]},
+  {"input": "../../Portfolio/Screenshots/Annotated/09_before_after.png", "name": "02_before_after", "focus": [0.5, 0.5]},
+  {"input": "../../Portfolio/Screenshots/Raw/09_orbit_threats.png", "name": "03_threats", "focus": [0.5, 0.5],
+   "caption": "An orange beam: that drone is attacking this player"},
+  {"input": "../../Portfolio/Screenshots/Raw/02_carpet_low.png", "name": "04_plain", "focus": [0.45, 0.5],
+   "caption": "The bench's 256 drones over a CC0 flower plain. Art: Poly Haven"}
+ ]
+}

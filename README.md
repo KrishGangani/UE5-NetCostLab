@@ -10,7 +10,7 @@
 
 | Phase | 1 Problem | 2 Research | 3 Architecture | 4 Foundation | 5 Implementation | 6 Explanation | 7 Testing | 8 Profiling | 9 Review | 10 Portfolio |
 |---|---|---|---|---|---|---|---|---|---|---|
-| State | ✓ | ✓ | ✓ final | ✓ | ✓ core done (S1–S3, S5–S7 code; no S4/S5 campaign, no S8) | ✓ | ✓ tools validated (S3); edge cases and soak not run | campaign not run | S1–S3 reviewed; all source re-read 2026-12-21 | results for N = 8 only; no charts beyond this page, no video |
+| State | ✓ | ✓ | ✓ final | ✓ | ✓ core done (S1–S3, S5–S7 code; no S4/S5 campaign, no S8) | ✓ | ✓ tools validated (S3); edge cases and soak not run | campaign not run | S1–S3 reviewed; all source re-read 2026-12-21 | results for N = 8 only; charts, Showcase stills and videos (2026-12-23) |
 
 ---
 
@@ -39,7 +39,9 @@ Measured: server ms per net tick, bytes/s per client, scaling slopes over 8/16/3
 
 ## Architecture diagram
 
-Final (v1.0): [Explanation/02_System_Architecture.md](Explanation/02_System_Architecture.md) §5–6 (mermaid).
+![One workload, one server, two ways to replicate it](Media/architecture.png)
+
+The class and data-flow diagrams: [Explanation/02_System_Architecture.md](Explanation/02_System_Architecture.md) §5–6 (mermaid).
 
 ## Before / after comparison
 
@@ -69,13 +71,9 @@ Position error on the attacked player's screen: p50 7–10 cm for threat drones 
 | Threat-drone staleness, median | 38.5 / 37.9 ms | **13.0 / 19.1 ms** |
 | Ambient-drone staleness, median (p95) | 36.8 / 37.6 ms (67 ms) | 48.3 / 54.0 ms (305 ms) |
 
-```mermaid
-xychart-beta
-    title "Server net-tick time, median (ms), N = 8"
-    x-axis ["C1 run 1", "C1 run 2", "C5 run 1", "C5 run 2"]
-    y-axis "ms" 0 --> 5
-    bar [3.90, 3.99, 0.90, 0.85]
-```
+![Server net tick and bytes per client, C1 against C5, both runs](Media/cost_c1_c5.png)
+
+![How long a drone's state change takes to reach a client, C1 against C5, both runs](Media/staleness_c1_c5.png)
 
 How to read this honestly:
 - **C1 vs C5 changes two things at once**: Iris and our term. Iris alone (C4, measured in steps S2/S3 under the same conditions) ran at 0.86–0.88 ms and 43.6 kB/s per client, so the CPU and bandwidth gap to C1 comes from Iris, not from the prioritiser. Iris's distance model also spreads far drones out in time (ambient p95 about 300 ms in both C4 and C5).
@@ -88,7 +86,23 @@ Raw data: [Benchmarks/](Benchmarks/README.md). The pass/fail criteria were fixed
 
 ## Recorded demonstration
 
-Not made (owner direction: no video).
+A 4K cinematic and a 1080p60 real-time recording of the Showcase build, described below and in [Media/README.md](Media/README.md). The videos are not in git; they are in the portfolio's shared drive folder.
+
+## Showcase
+
+| | |
+|---|---|
+| ![](Media/Screenshots/Annotated/01_overview_annotated_web.jpg) | ![](Media/Screenshots/Annotated/02_prioritiser_annotated_web.jpg) |
+
+![Real-time capture: legacy replication beside Iris with the prioritiser](Media/Screenshots/Annotated/09_before_after_web.jpg)
+
+The scene is a flower plain at dawn that dresses the bench's own seeded workload: the same 256 drones, the same 768 props (crates), the same player paths. It is a separate map with separate actors ([05, Part G](Explanation/05_Line_By_Line_Code_Explanation.md)); the bench map and the bench package don't contain it.
+- **An orange beam and ring:** this drone is attacking a player. In C5 it then has priority on that player's connection.
+- **A green lamp:** this machine holds that replicated crate; it flashes when a new state arrives.
+- **Videos:** `NetCostLab_Cinematic_4K.mp4` (3840×2160, 30 fps: Movie Render Queue shots, the bench card and two real-time clips) and `NetCostLab_Gameplay_1080p60.mp4` (real-time takes of a rendering client of a dedicated server with 8 clients, C1 then C5).
+- **Stills:** 12 at 3840×2160 (16 temporal samples), 6 of them annotated; the 1920 px copies are in [Media/Screenshots](Media/README.md).
+
+**Honesty note.** The Showcase is for show and measures nothing. Every number in a caption, card or label is copied from the bench results above (batch `2026-11-21_110518_finalb`). The Movie Render Queue shots and stills run on one machine without a network: they show the workload as the server sees it. The position errors on screen in the real-time media are that run's own, on one PC that also renders and records, and are labelled illustrative. How the recording was checked: [08 §6](Explanation/08_Debugging_And_Profiling.md); every job and render time: [09, Stage B](Explanation/09_Testing_And_Benchmarks.md#stage-b--showcase-media-2026-12-23-media-only-no-result-changed). Art and audio credits: [CREDITS.md](CREDITS.md).
 
 ## Source code
 

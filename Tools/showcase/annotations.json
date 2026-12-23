@@ -1,0 +1,78 @@
+{
+  "project": "NetCostLab",
+  "accent": "#FF8038",
+  "out_dir": "../../Portfolio/Screenshots/Annotated",
+  "shots": [
+    {
+      "input": "../../Portfolio/Screenshots/Raw/04_runner_side_beam.png",
+      "name": "01_overview_annotated",
+      "kicker": "Unreal Engine 5.8  ·  C++  ·  Multiplayer replication",
+      "title": "What does replication cost?",
+      "body": "One dedicated server, 8 clients, 256 drones and 768 props. Medians of two runs each on the bench, legacy replication against Iris with a gameplay-aware prioritiser. Most of this gap comes from Iris, not from the prioritiser.",
+      "metrics": [
+        {"value": "3.90 / 3.99 ms", "label": "server net tick, C1 legacy"},
+        {"value": "0.90 / 0.85 ms", "label": "the same, C5"}
+      ],
+      "position": "bottom-left",
+      "shade": [0.62, 235]
+    },
+    {
+      "input": "../../Portfolio/Screenshots/Raw/09_orbit_threats.png",
+      "name": "02_prioritiser_annotated",
+      "kicker": "NetCostLabCore  ·  the reusable plugin",
+      "title": "The drones attacking you come first.",
+      "body": "An orange beam marks a drone attacking this player. The Iris prioritiser raises that drone's priority for that player's connection only. C1 and C5 also differ in the replication system itself.",
+      "metrics": [
+        {"value": "13.0 / 19.1 ms", "label": "attack staleness, median, C5"},
+        {"value": "38.5 / 37.9 ms", "label": "the same, C1 legacy"}
+      ],
+      "position": "bottom-left",
+      "shade": [0.62, 235]
+    },
+    {
+      "input": "../../Portfolio/Screenshots/Raw/07_quiver_backlit.png",
+      "name": "03_cost_annotated",
+      "kicker": "Honest result  ·  the price",
+      "title": "The other drones wait longer.",
+      "body": "In C5 the drones that are not attacking a player are updated less often when they are far away, so their worst updates arrive later than under legacy replication. No bandwidth cap was active in these runs.",
+      "metrics": [
+        {"value": "305.0 / 305.4 ms", "label": "other drones' staleness p95, C5"},
+        {"value": "67.1 / 67.6 ms", "label": "the same, C1"}
+      ],
+      "position": "bottom-left",
+      "shade": [0.62, 235]
+    },
+    {
+      "input": "../../Portfolio/Screenshots/Raw/05_crate_lamp.png",
+      "name": "04_correctness_annotated",
+      "kicker": "Correctness  ·  checked on every client",
+      "title": "Fast is worthless if it is wrong.",
+      "body": "After every run each client's copy of every relevant drone and prop is compared with the server's. In the Showcase a lit lamp means the machine holds that replicated crate; this movie render is the server's view.",
+      "metrics": [
+        {"value": "0", "label": "final-state mismatches"},
+        {"value": "0", "label": "relevancy misses"},
+        {"value": "256 / 256", "label": "drones assigned, C5"}
+      ],
+      "position": "bottom-left",
+      "shade": [0.62, 235]
+    },
+    {
+      "input": "../../Portfolio/Screenshots/Raw/01_plain_wide.png",
+      "name": "05_workload_annotated",
+      "kicker": "The workload  ·  seeded and deterministic",
+      "title": "The same 256 drones in every run.",
+      "body": "Every client rebuilds the seeded plan and knows where each drone truly is, so position error and staleness are measured, not guessed. The flower plain dresses that workload; the bench map itself has no art.",
+      "position": "bottom-left",
+      "shade": [0.62, 235]
+    },
+    {
+      "input": "../../Portfolio/Screenshots/Raw/06_aerial_oblique.png",
+      "name": "06_honest_annotated",
+      "kicker": "Not measured  ·  stated plainly",
+      "title": "8 clients. Not 16, not 32.",
+      "body": "Scaling, a bandwidth cap and packet loss were not measured (SC3–SC8), so the four root-cause hypotheses stay open. The only 32-client attempt was invalid: the clients could not hold their frame rate on this one PC.",
+      "position": "bottom-left",
+      "shade": [0.62, 235]
+    }
+  ]
+}

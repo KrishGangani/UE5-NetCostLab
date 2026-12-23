@@ -12,3 +12,13 @@
 | **Dormancy and push model everywhere** | Props could go dormant between toggles | Removes most of their per-connection cost in every system |
 | **A real dedicated server** | A source-built engine allows a Server target and a packaged server (`01b` #1–#3) | Absolute server numbers, not only comparisons |
 | **More machines** | Clients on a second PC, a real network instead of loopback and emulation | Removes the shared-CPU and loopback caveats |
+
+## The Showcase actors (Stage B, media only)
+
+`ANCLShowcaseView` and `ANCLShowcaseScatter` (`05` Part G) dress the workload without the workload knowing. The bench never spawns them.
+
+| Need | Direction | Why it fits |
+|---|---|---|
+| Real drone visuals in a game | A component on the drone, or an instanced renderer that reads the replicated state, as the view does now | The replicated actor stays small; only clients that draw pay for the look |
+| A network debugging overlay | Keep the view's idea (measured distance between "where it is here" and "where the server says it is"), read it from the net driver instead of the seeded plan | Only a deterministic workload has a plan to compare with; a game needs server snapshots |
+| Showing priority to designers | Draw the current boost per object from `UNCLGameplayPrioritizer` | The beam now shows the gameplay relation (who attacks whom), not the priority value Iris used |

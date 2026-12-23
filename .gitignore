@@ -30,3 +30,11 @@ Build/
 Benchmarks/Raw/*
 !Benchmarks/Raw/*_manifest.json
 Benchmarks/*_console.txt
+
+# Showcase media pipeline: downloaded CC0 source art (re-fetch with Tools/fetch_assets.py), Epic's mannequin copied from the
+# engine templates (Tools/showcase/copy_mannequins.py), the imported Showcase content (rebuilt by Tools/showcase/*.py) and
+# the separate Showcase package. Large and reproducible, so never committed.
+NetCostLab/ArtSource/
+NetCostLab/Content/Showcase/
+NetCostLab/Content/Characters/
+Build_Showcase/
