@@ -19,7 +19,7 @@ Every number in this project's write-up must trace back to a file in this folder
 
 | Folder | What goes in it | Rule |
 |---|---|---|
-| `Raw\` | Per batch: server CSV captures, server and client logs, arrival and truth logs, one `<batch>_manifest.json` | **Never edited.** Only the manifests are in git (exact command lines, environment, masks, per-run statistics). Logs hold machine-specific paths and stay local; every batch cited in the docs is attached as `<batch>_raw.zip` to the repository's **Releases** page |
+| `Raw\` | Per batch: server CSV captures, server and client logs, arrival and truth logs, one `<batch>_manifest.json` | **Never edited.** Only the manifests are in git (exact command lines, environment, masks, per-run statistics). Logs hold machine-specific paths and stay local. The captures of the v1 batches (up to 2026-11-21) are in `P05_NetCostLab_raw_benchmarks.zip` on this repository's **Releases** page (`raw-data-v1`); the captures of later batches stay on the author's PC |
 | `Summaries\` | Computed statistics, SC1–SC7 pass/fail tables, charts | Each summary names the batch it was computed from |
 
 ## File naming
